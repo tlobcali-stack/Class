@@ -54,6 +54,7 @@ export const photos = {
   trophiesHallway: child(p("trophies-hallway.jpg", 576, 1024, "Students and parents with trophies in a school hallway")),
   boys: child(p("boys-lunch.jpg", 576, 1024, "Four young children in matching blue tops and orange trousers")),
   saree: p("saree-duo.jpg", 1024, 861, "Toolieka with a dancer, both in traditional sarees"),
+  natarajaStage: p("nataraja-hero.jpg", 853, 1280, "Toolieka dancing in front of a golden fiery Nataraja statue on stage"),
   // Her earlier site names these two as her: "Toolieka Prakash Nikam portrait" / "Toolieka portrait".
   instructorMagenta: p("instructor-magenta.jpg", 683, 1024, "Toolieka Prakash Nikam in a magenta dress, studio portrait"),
   instructor: p("instructor-portrait.jpg", 682, 1024, "Portrait of Toolieka"),
@@ -62,7 +63,7 @@ export const photos = {
 const shown = (ph: Photo) => childrenPhotosCleared || !ph.showsChildren;
 
 /** The home hero and the site's link-preview image. */
-export const heroPhoto: Photo = childrenPhotosCleared ? photos.goldStage : photos.magentaSarees;
+export const heroPhoto: Photo = photos.natarajaStage;
 
 /** The home page's "On stage" strip. The trophy line goes with the trophy photo. */
 export const onStage: { photos: readonly Photo[]; heading: string; line: string } = childrenPhotosCleared

@@ -38,7 +38,7 @@ export function builtinSection(section: Section): SiteMedia[] {
   const list: readonly Photo[] = {
     home_hero: [heroPhoto],
     home_on_stage: onStage.photos,
-    about: [photos.instructorMagenta],
+    about: [photos.natarajaStage],
     gallery,
     on_screen: librarySection("screen"),
     recognition: librarySection("recognition"),
