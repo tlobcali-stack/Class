@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AUDIENCES, DAYS, DAY_NAMES, classesFor, classesOn } from "@/lib/classes";
 import { loadSchedule } from "@/lib/schedule-source";
 import { loadSettings } from "@/lib/settings-source";
+import { styles } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Classes",
@@ -45,6 +46,25 @@ export default async function Classes() {
               <a key={a.id} href={`#${a.id}`} className="chip hover:bg-plum hover:text-cream">{a.label}</a>
             ))}
           </nav>
+        </div>
+      </section>
+
+      {/* ══ DANCE STYLES ══ */}
+      <section data-surface="warm" className="border-t-2 border-plum">
+        <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 md:py-20">
+          <p className="kicker !text-marigold">Dance Styles</p>
+          <h2 className="display mt-2 max-w-2xl text-[clamp(2rem,5vw,3.6rem)] text-[#f9daac]">Four ways to move.</h2>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {styles.map((st) => (
+              <li
+                key={st.name}
+                className="relative overflow-hidden rounded-2xl border border-[#2a241b] bg-[#14120e] p-6 shadow-xl transition-all hover:border-marigold/50"
+              >
+                <p className="display text-2xl text-marigold">{st.name}</p>
+                <p className="mt-3 text-sm sm:text-base leading-relaxed text-cream/85">{st.line}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

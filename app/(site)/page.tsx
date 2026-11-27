@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { beyondClass, bio, credentials, styles } from "@/lib/content";
+import { beyondClass, bio, credentials } from "@/lib/content";
 import { formatDate } from "@/lib/contentsathi/format.ts";
 import { excerpt, listPublished } from "@/lib/contentsathi/posts.ts";
 import { firstImage, loadSection } from "@/lib/media-source";
@@ -55,22 +55,6 @@ export default async function Home() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ══ STYLES ══ */}
-      <section data-surface="sun">
-        <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 md:py-28">
-          <p className="kicker !text-plum">Styles</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2rem,5vw,3.6rem)]">Four ways to move.</h2>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {styles.map((s) => (
-              <li key={s.name} className="card p-6">
-                <p className="display text-2xl">{s.name}</p>
-                <p className="mt-3 leading-relaxed text-plum/85">{s.line}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
