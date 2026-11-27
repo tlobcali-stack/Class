@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { loadSettings } from "@/lib/settings-source";
+import { beyondClass } from "@/lib/content";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Events & Performances",
@@ -87,6 +89,22 @@ export default async function EventsPage() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* ══ BEYOND THE CLASSROOM ══ */}
+          <div className="mt-16 rounded-[2rem] border border-[#2a241b] bg-[#14120e] p-8 sm:p-12 shadow-2xl">
+            <p className="kicker !text-marigold">Beyond the Classroom</p>
+            <p className="display mt-4 text-[clamp(1.6rem,3.5vw,2.5rem)] !leading-[1.2] text-[#f9daac]">{beyondClass}</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/contact" className="btn btn-primary !px-7">
+                Ask about an event
+              </Link>
+              {site.weddingsUrl && (
+                <a href={site.weddingsUrl} className="btn btn-ghost !px-6 border-cream/30 text-cream">
+                  Wedding choreography
+                </a>
+              )}
+            </div>
           </div>
 
           <div className="mt-16 text-center rounded-[2rem] border-2 border-marigold/30 bg-[#17140f] p-8 sm:p-12">

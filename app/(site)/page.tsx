@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { beyondClass, bio, credentials } from "@/lib/content";
+import { bio, credentials } from "@/lib/content";
 import { formatDate } from "@/lib/contentsathi/format.ts";
 import { excerpt, listPublished } from "@/lib/contentsathi/posts.ts";
 import { firstImage } from "@/lib/media-source";
 import { loadSettings } from "@/lib/settings-source";
 import MediaFrame from "@/components/MediaFrame";
 import HeroVideo from "@/components/HeroVideo";
-import { site } from "@/lib/site";
 
 export default async function Home() {
   const posts = (await listPublished()).slice(0, 3);
@@ -74,20 +73,6 @@ export default async function Home() {
               ))}
             </dl>
             <Link href="/about" className="btn btn-ghost mt-9">Read her story</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ══ BEYOND THE CLASSROOM ══ */}
-      <section data-surface="cream">
-        <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 md:py-24">
-          <p className="kicker">Beyond the classroom</p>
-          <p className="display mt-4 max-w-3xl text-[clamp(1.6rem,3.6vw,2.6rem)] !leading-[1.1]">{beyondClass}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn btn-primary">Ask about an event</Link>
-            {site.weddingsUrl && (
-              <a href={site.weddingsUrl} className="btn btn-ghost">Wedding choreography</a>
-            )}
           </div>
         </div>
       </section>
