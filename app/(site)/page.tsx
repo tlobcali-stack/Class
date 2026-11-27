@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { AUDIENCES, classesFor } from "@/lib/classes";
 import { beyondClass, bio, credentials, styles } from "@/lib/content";
 import { formatDate } from "@/lib/contentsathi/format.ts";
 import { excerpt, listPublished } from "@/lib/contentsathi/posts.ts";
@@ -7,25 +6,19 @@ import { firstImage, loadSection } from "@/lib/media-source";
 import { loadSettings } from "@/lib/settings-source";
 import MediaFrame from "@/components/MediaFrame";
 import HeroVideo from "@/components/HeroVideo";
-import { loadSchedule } from "@/lib/schedule-source";
 import { site } from "@/lib/site";
-import WeekFinder, { type FinderGroup } from "@/components/WeekFinder";
 
 export default async function Home() {
   const posts = (await listPublished()).slice(0, 3);
-  const { entries, confirmed, note } = await loadSchedule();
   const [s, hero, aboutPhoto, onStage] = await Promise.all([loadSettings(), firstImage("home_hero"), firstImage("about"), loadSection("home_on_stage")]);
   const stageText = s.childrenPhotosCleared
     ? { heading: "Costumes, lights, and trophy days.", line: "Competition season — students bringing home trophies." }
     : { heading: "Costumes, lights, and stage days.", line: "Performance teams on stage and in costume." };
-  const groups: FinderGroup[] = AUDIENCES.map((a) => ({ id: a.id, label: a.label, blurb: a.blurb, classes: classesFor(a.id, entries) })).filter(
-    (g) => g.classes.length > 0,
-  );
 
   return (
     <>
       {/* ══ HERO: Unified Card matching format with original video ══ */}
-      <section data-surface="cream" className="overflow-hidden pt-4 pb-10 sm:pt-6 sm:pb-14">
+      <section data-surface="cream" className="overflow-hidden pt-4 pb-14 sm:pt-6 sm:pb-20">
         <div className="mx-auto max-w-[940px] px-4 sm:px-6">
           <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-[#14120e] p-5 sm:p-8 md:p-10 shadow-2xl border border-[#2a241b]">
             {/* Ambient golden glow */}
@@ -62,22 +55,6 @@ export default async function Home() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ══ LOCATIONS & SCHEDULE HEADER (Rudra style) ══ */}
-      <section data-surface="cream">
-        <div className="mx-auto max-w-[1280px] px-5 pt-6 pb-4 text-center sm:px-8 sm:pt-8">
-          <div className="inline-block rounded-2xl border-2 border-marigold/30 bg-marigold/10 px-6 py-3.5 backdrop-blur-md">
-            <p className="kicker !text-marigold">USA Class Centers & Schedule</p>
-            <h2 className="display mt-1 text-[clamp(1.4rem,3.2vw,2.4rem)] text-cream">
-              LOCATIONS & SCHEDULE FALL 2026–27 / CALL OR TEXT {s.phoneDisplay}
-            </h2>
-          </div>
-        </div>
-
-        <div className="mx-auto max-w-[1280px] px-3 pb-20 sm:px-8 md:pb-28">
-          <WeekFinder groups={groups} confirmed={confirmed} note={note} phone={s.phone} phoneDisplay={s.phoneDisplay} />
         </div>
       </section>
 
