@@ -2,7 +2,7 @@ import Link from "next/link";
 import { beyondClass, bio, credentials } from "@/lib/content";
 import { formatDate } from "@/lib/contentsathi/format.ts";
 import { excerpt, listPublished } from "@/lib/contentsathi/posts.ts";
-import { firstImage, loadSection } from "@/lib/media-source";
+import { firstImage } from "@/lib/media-source";
 import { loadSettings } from "@/lib/settings-source";
 import MediaFrame from "@/components/MediaFrame";
 import HeroVideo from "@/components/HeroVideo";
@@ -10,10 +10,7 @@ import { site } from "@/lib/site";
 
 export default async function Home() {
   const posts = (await listPublished()).slice(0, 3);
-  const [s, hero, aboutPhoto, onStage] = await Promise.all([loadSettings(), firstImage("home_hero"), firstImage("about"), loadSection("home_on_stage")]);
-  const stageText = s.childrenPhotosCleared
-    ? { heading: "Costumes, lights, and trophy days.", line: "Competition season — students bringing home trophies." }
-    : { heading: "Costumes, lights, and stage days.", line: "Performance teams on stage and in costume." };
+  const [s, hero, aboutPhoto] = await Promise.all([loadSettings(), firstImage("home_hero"), firstImage("about")]);
 
   return (
     <>
@@ -78,23 +75,6 @@ export default async function Home() {
             </dl>
             <Link href="/about" className="btn btn-ghost mt-9">Read her story</Link>
           </div>
-        </div>
-      </section>
-
-      {/* ══ ON STAGE ══ */}
-      <section data-surface="plum">
-        <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 md:py-28">
-          <p className="kicker">On stage</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2rem,5vw,3.6rem)]">{stageText.heading}</h2>
-          <p className="mt-5 max-w-xl text-cream/80">{stageText.line}</p>
-          <ul className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-            {onStage.map((m) => (
-              <li key={m.key} className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-marigold">
-                <MediaFrame m={m} sizes="(min-width: 768px) 25vw, 46vw" />
-              </li>
-            ))}
-          </ul>
-          <Link href="/gallery" className="btn btn-ghost mt-10">See the gallery</Link>
         </div>
       </section>
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import MediaGrid from "@/components/MediaGrid";
+import MediaFrame from "@/components/MediaFrame";
 import { loadSection, type SiteMedia } from "@/lib/media-source";
+import { loadSettings } from "@/lib/settings-source";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,12 +13,17 @@ export const metadata: Metadata = {
 
 /** What the gallery shows and in what order is set in the admin panel (Layout → each gallery section). */
 export default async function Gallery() {
-  const [main, screen, recognition, earlier] = await Promise.all([
+  const [main, onStage, screen, recognition, earlier, s] = await Promise.all([
     loadSection("gallery"),
+    loadSection("home_on_stage"),
     loadSection("on_screen"),
     loadSection("recognition"),
     loadSection("earlier_website"),
+    loadSettings(),
   ]);
+  const stageText = s.childrenPhotosCleared
+    ? { heading: "Costumes, lights, and trophy days.", line: "Competition season — students bringing home trophies." }
+    : { heading: "Costumes, lights, and stage days.", line: "Performance teams on stage and in costume." };
   const videos = main.filter((m) => m.kind !== "image").length;
   return (
     <section data-surface="cream">
@@ -30,7 +37,27 @@ export default async function Gallery() {
           </a>
           .
         </p>
-        <div className="mt-12">
+
+        {/* ══ ON STAGE HIGHLIGHTS ══ */}
+        {onStage.length > 0 && (
+          <div className="mt-14 rounded-[2rem] border border-[#2a241b] bg-[#14120e] p-6 sm:p-10 shadow-2xl">
+            <p className="kicker !text-marigold">On Stage</p>
+            <h2 className="display mt-2 text-[clamp(1.8rem,4vw,3.2rem)] text-[#f9daac]">{stageText.heading}</h2>
+            <p className="mt-3 max-w-xl text-cream/80">{stageText.line}</p>
+            <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+              {onStage.map((m) => (
+                <li
+                  key={m.key}
+                  className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-marigold/60 bg-[#07070a] shadow-xl transition-all hover:scale-[1.02] hover:border-marigold"
+                >
+                  <MediaFrame m={m} sizes="(min-width: 768px) 25vw, 46vw" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="mt-14">
           <MediaGrid items={main} />
         </div>
 
