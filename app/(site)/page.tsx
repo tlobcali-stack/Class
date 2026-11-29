@@ -142,14 +142,8 @@ export default async function Home() {
                 </span>
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Button */}
               <div className="mt-7 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/classes"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#f2b631] px-7 py-3 text-sm font-extrabold text-[#11132a] shadow-lg transition-transform hover:scale-105"
-                >
-                  Join a class →
-                </Link>
                 <Link
                   href="/about"
                   className="inline-flex items-center rounded-full border border-white/60 px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
