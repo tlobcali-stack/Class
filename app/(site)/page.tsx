@@ -5,39 +5,6 @@ import { excerpt, listPublished } from "@/lib/contentsathi/posts.ts";
 import { loadSettings } from "@/lib/settings-source";
 import HeroVideo from "@/components/HeroVideo";
 
-const careerTimeline = [
-  {
-    year: "2005",
-    title: "Lead dancer, international musicals",
-    body: "Headlining productions in front of live audiences abroad.",
-    current: false,
-  },
-  {
-    year: "2008",
-    title: "Cine Dancers Association of Indian Film Industry",
-    body: "A recognised member of Bollywood's professional dancers' body.",
-    current: false,
-  },
-  {
-    year: "2014",
-    title: "Began teaching in the USA",
-    body: "Since then, more than 5,000 students have learned with her.",
-    current: false,
-  },
-  {
-    year: "2015",
-    title: "UNESCO / CID Paris certified",
-    body: "Certified through the International Dance Council in Paris.",
-    current: false,
-  },
-  {
-    year: "Today",
-    title: "Teaching you",
-    body: "Bringing film-set technique and expression into every class.",
-    current: true,
-  },
-] as const;
-
 export default async function Home() {
   const [posts, s] = await Promise.all([listPublished().then((all) => all.slice(0, 3)), loadSettings()]);
 
@@ -87,10 +54,10 @@ export default async function Home() {
       {/* ══ YOUR TEACHER: MEET TOOLIEKA (Mockup Layout) ══ */}
       <section className="bg-[#11132a] text-white border-t border-white/10">
         <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 md:py-14">
-          {/* Top 2-Column Split: Heading + Big Arched Photo (Left Corner) & Bio/Stats (Right) */}
-          <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
-            {/* Left: Meet your dance guru / Ms. Toolieka + Big Arched Performance Photo Frame + 13+ Badge */}
-            <div className="w-full">
+          {/* Top 2-Column Split: Heading + Arched Photo (Left Corner) & Bio/Stats (Right) */}
+          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
+            {/* Left: Meet your dance guru / Ms. Toolieka + Arched Performance Photo Frame + 13+ Badge */}
+            <div className="w-full max-w-[440px]">
               <div className="mb-4 sm:mb-5">
                 <p className="font-serif italic text-lg sm:text-xl text-[#f2b631]">Meet your dance guru</p>
                 <h2 className="mt-1 text-[clamp(2.4rem,4.5vw,3.6rem)] font-black tracking-tight text-white leading-[0.95]">
@@ -102,16 +69,17 @@ export default async function Home() {
                 {/* Subtle Gold Arch Outline Offset */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-2.5 -left-2.5 right-3 bottom-2 rounded-t-[16rem] rounded-b-xl border border-[#f2b631]/45"
+                  className="pointer-events-none absolute -top-2.5 -left-2.5 right-3 bottom-2 rounded-t-[14rem] rounded-b-xl border border-[#f2b631]/45"
                 />
                 {/* Main Arched Photo */}
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[16rem] rounded-b-xl bg-[#191c3a] shadow-2xl">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[14rem] rounded-b-xl bg-[#191c3a] shadow-2xl">
                   <Image
                     src="/images/nataraja-hero.jpg"
                     alt="Toolieka Prakash Nikam performing on stage"
                     fill
+                    quality={95}
                     className="object-cover object-top"
-                    sizes="(min-width: 1024px) 580px, 92vw"
+                    sizes="(min-width: 1024px) 440px, 88vw"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11132a]/60 via-transparent to-transparent" />
                 </div>
@@ -155,50 +123,6 @@ export default async function Home() {
                 >
                   Read her story
                 </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Middle: Career Timeline */}
-          <div className="mt-12 sm:mt-14">
-            <div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                A thriving Creative Journey and the Rising Artistic Arc....
-              </h3>
-            </div>
-
-            <div className="relative mt-8 pt-2">
-              {/* Connecting Horizontal Line */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-[1.05rem] left-2 right-0 hidden h-px bg-[#f2b631]/35 lg:block"
-              />
-              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-                {careerTimeline.map((item) => (
-                  <div key={item.year} className="relative">
-                    {/* Timeline Node Circle */}
-                    <div
-                      className={`relative z-10 mb-4 h-4 w-4 rounded-full ${
-                        item.current
-                          ? "bg-[#f2b631] shadow-md shadow-[#f2b631]/40"
-                          : "border-2 border-[#f2b631] bg-[#11132a]"
-                      }`}
-                    />
-                    <p
-                      className={`text-3xl sm:text-[2rem] font-black tracking-tight ${
-                        item.current ? "text-white" : "text-[#f2b631]"
-                      }`}
-                    >
-                      {item.year}
-                    </p>
-                    <p className="mt-2 text-sm sm:text-[0.95rem] font-bold leading-snug text-white">
-                      {item.title}
-                    </p>
-                    <p className="mt-2 text-xs sm:text-[0.82rem] leading-relaxed text-white/70">
-                      {item.body}
-                    </p>
-                  </div>
-                ))}
               </div>
             </div>
           </div>

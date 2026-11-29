@@ -1,9 +1,42 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { bio, credentials, timeline } from "@/lib/content";
+import { bio, credentials } from "@/lib/content";
 import { firstImage } from "@/lib/media-source";
 import MediaFrame from "@/components/MediaFrame";
 import { site } from "@/lib/site";
+
+const careerTimeline = [
+  {
+    year: "2005",
+    title: "Lead dancer, international musicals",
+    body: "Headlining productions in front of live audiences abroad.",
+    current: false,
+  },
+  {
+    year: "2008",
+    title: "Cine Dancers Association of Indian Film Industry",
+    body: "A recognised member of Bollywood's professional dancers' body.",
+    current: false,
+  },
+  {
+    year: "2014",
+    title: "Began teaching in the USA",
+    body: "Since then, more than 5,000 students have learned with her.",
+    current: false,
+  },
+  {
+    year: "2015",
+    title: "UNESCO / CID Paris certified",
+    body: "Certified through the International Dance Council in Paris.",
+    current: false,
+  },
+  {
+    year: "Today",
+    title: "Teaching you",
+    body: "Bringing film-set technique and expression into every class.",
+    current: true,
+  },
+] as const;
 
 export const metadata: Metadata = {
   title: "About Toolieka",
@@ -48,18 +81,45 @@ export default async function About() {
         </div>
       </section>
 
-      <section data-surface="warm">
-        <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 md:py-24">
-          <h2 className="display text-[clamp(1.8rem,4vw,3rem)]">The path</h2>
-          <ol className="mt-10 space-y-8 border-l-4 border-plum pl-6">
-            {timeline.map((t) => (
-              <li key={t.year}>
-                <p className="kicker">{t.year}</p>
-                <p className="display mt-1 text-2xl !leading-tight">{t.title}</p>
-                <p className="mt-2 leading-relaxed text-plum/85">{t.body}</p>
-              </li>
-            ))}
-          </ol>
+      <section className="bg-[#11132a] text-white border-t border-white/10">
+        <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 md:py-24">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            A thriving Creative Journey and the Rising Artistic Arc....
+          </h2>
+
+          <div className="relative mt-10 pt-2">
+            {/* Connecting Horizontal Line */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[1.05rem] left-2 right-0 hidden h-px bg-[#f2b631]/35 lg:block"
+            />
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+              {careerTimeline.map((item) => (
+                <div key={item.year} className="relative">
+                  <div
+                    className={`relative z-10 mb-4 h-4 w-4 rounded-full ${
+                      item.current
+                        ? "bg-[#f2b631] shadow-md shadow-[#f2b631]/40"
+                        : "border-2 border-[#f2b631] bg-[#11132a]"
+                    }`}
+                  />
+                  <p
+                    className={`text-3xl sm:text-[2rem] font-black tracking-tight ${
+                      item.current ? "text-white" : "text-[#f2b631]"
+                    }`}
+                  >
+                    {item.year}
+                  </p>
+                  <p className="mt-2 text-sm sm:text-[0.95rem] font-bold leading-snug text-white">
+                    {item.title}
+                  </p>
+                  <p className="mt-2 text-xs sm:text-[0.82rem] leading-relaxed text-white/70">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
