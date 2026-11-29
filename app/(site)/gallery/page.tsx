@@ -3,6 +3,8 @@ import MediaGrid from "@/components/MediaGrid";
 import MediaFrame from "@/components/MediaFrame";
 import { loadSection, type SiteMedia } from "@/lib/media-source";
 import { loadSettings } from "@/lib/settings-source";
+import { onScreenPhotos } from "@/lib/photos";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -68,6 +70,31 @@ export default async function Gallery() {
           <p className="mt-4 max-w-2xl leading-relaxed text-plum/80">
             Stills from films, television and stage shows Toolieka has appeared in. These are small frames from the original broadcasts and posters; the rights belong to their producers.
           </p>
+          <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {onScreenPhotos.map((ph) => (
+              <li
+                key={ph.src}
+                className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-marigold/60 bg-[#07070a] shadow-xl transition-all hover:scale-[1.02] hover:border-marigold"
+              >
+                <Image
+                  src={ph.src}
+                  alt={ph.alt}
+                  fill
+                  className="object-cover object-top"
+                  sizes="(min-width: 768px) 25vw, 46vw"
+                />
+              </li>
+            ))}
+            <li className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-marigold/60 bg-[#07070a] shadow-xl">
+              <video
+                src="/videos/on-screen-clip.mp4"
+                controls
+                playsInline
+                preload="metadata"
+                className="h-full w-full object-cover"
+              />
+            </li>
+          </ul>
         </section>
         <MoreSection id="recognition" title="Recognition." line="Her International Dance Council (CID) membership and the associations she belongs to." items={recognition} contain />
       </div>

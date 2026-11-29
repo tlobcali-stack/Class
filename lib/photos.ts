@@ -134,3 +134,18 @@ export const gallery: readonly Photo[] = [
 /** The gallery page's other sections, each in library order. */
 export const librarySection = (section: NonNullable<LibraryPhoto["section"]>): Photo[] =>
   tlobLibrary.filter((l) => l.section === section).map(fromLibrary).filter(shown);
+
+/** New celebrity & behind-the-scenes photos for the "On screen." section. */
+export const onScreenPhotos: readonly Photo[] = [
+  p("on-screen/madhuri-dixit-duo.jpg", 435, 1024, "Toolieka with Madhuri Dixit"),
+  p("on-screen/madhuri-dixit-group.jpg", 1024, 869, "Toolieka and dancers with Madhuri Dixit at Golden Diva of Bollywood"),
+  p("on-screen/zareen-khan.jpg", 435, 1024, "Toolieka with Zareen Khan"),
+  p("on-screen/tamannaah-bhatia.jpg", 768, 1024, "Toolieka with Tamannaah Bhatia"),
+  p("on-screen/sreeleela-wide.jpg", 1024, 682, "Toolieka with Sreeleela at Glam Evening"),
+  p("on-screen/sreeleela-closeup.jpg", 1024, 642, "Toolieka with Sreeleela"),
+  p("on-screen/punit-pathak.jpg", 768, 1024, "Toolieka with Punit Pathak"),
+  p("on-screen/punit-pathak-closeup.jpg", 1024, 751, "Toolieka smiling with Punit Pathak"),
+  p("on-screen/remo-dsouza.jpg", 960, 1024, "Toolieka with Remo D'Souza on set"),
+  p("on-screen/huma-qureshi.jpg", 1200, 953, "Toolieka with Huma Qureshi on set"),
+  p("on-screen/gandhi-portrait-saree.jpg", 1050, 1400, "Toolieka in a gold embroidered saree"),
+];
