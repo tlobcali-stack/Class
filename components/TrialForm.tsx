@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { DAYS } from "@/lib/classes";
-import { styles } from "@/lib/content";
 import { useSiteSettings } from "@/components/SiteSettings";
 import { FOR_WHOM, LEVELS, buildTrialRequest } from "@/lib/trial";
 
@@ -62,22 +60,6 @@ export default function TrialForm() {
             <option value="" disabled>Select…</option>
             {LEVELS.map((o) => <option key={o}>{o}</option>)}
           </select>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend className="kicker mb-4">What they want to try</legend>
-        <div className="flex flex-wrap gap-2.5">
-          {styles.map((st) => (
-            <label key={st.name} className="check"><input type="checkbox" name="styles" value={st.name} /> {st.name}</label>
-          ))}
-          <label className="check"><input type="checkbox" name="styles" value="Not sure yet" /> Not sure yet</label>
-        </div>
-        <p className="field-label mt-7">Days that suit</p>
-        <div className="flex flex-wrap gap-2.5">
-          {DAYS.map((d) => (
-            <label key={d} className="check"><input type="checkbox" name="days" value={d} /> {d}</label>
-          ))}
         </div>
       </fieldset>
 
