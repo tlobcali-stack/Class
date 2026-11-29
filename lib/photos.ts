@@ -78,12 +78,21 @@ export const onStage: { photos: readonly Photo[]; heading: string; line: string 
       line: "Performance teams on stage and in costume.",
     };
 
-/** The gallery order: stage and costume first, trophies after, portraits last. */
+const soloGalleryFiles = new Set([
+  "extra-nataraja-stage.jpg",
+  "extra-nataraja-stage-enhanced.jpg",
+  "extra-solo-stage.jpg",
+  "extra-portrait-lehenga-wide.jpg",
+  "extra-portrait-lehenga.jpg",
+  "extra-toolieka-white.jpg",
+]);
+
+/** The gallery order: stage and costume first, trophies after (solo portraits excluded). */
 export const gallery: readonly Photo[] = [
   photos.goldStage, photos.ganesha, photos.stageLights, photos.magentaSarees, photos.orangeStage, photos.whiteJackets,
   photos.backstage, photos.stagePose, photos.outdoor, photos.trophies2024, photos.trophiesGroup, photos.trophiesHallway,
-  photos.boys, photos.saree, photos.instructorMagenta, photos.instructor,
-  ...tlobLibrary.filter((l) => !l.section).map(fromLibrary),
+  photos.boys, photos.saree,
+  ...tlobLibrary.filter((l) => !l.section && !soloGalleryFiles.has(l.file)).map(fromLibrary),
 ].filter(shown);
 
 /** The gallery page's other sections, each in library order. */
