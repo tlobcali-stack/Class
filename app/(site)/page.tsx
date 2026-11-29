@@ -2,11 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { formatDate } from "@/lib/contentsathi/format.ts";
 import { excerpt, listPublished } from "@/lib/contentsathi/posts.ts";
-import { loadSettings } from "@/lib/settings-source";
 import HeroVideo from "@/components/HeroVideo";
 
 export default async function Home() {
-  const [posts, s] = await Promise.all([listPublished().then((all) => all.slice(0, 3)), loadSettings()]);
+  const posts = (await listPublished()).slice(0, 3);
 
   return (
     <>
@@ -176,14 +175,30 @@ export default async function Home() {
         </section>
       )}
 
-      {/* ══ FINAL CTA ══ */}
+      {/* ══ CONTACT INFORMATION ══ */}
       <section data-surface="sun">
-        <div className="mx-auto max-w-[1280px] px-5 py-20 text-center sm:px-8 md:py-28">
-          <h2 className="display mx-auto max-w-3xl text-[clamp(2.2rem,6vw,4.4rem)]">Ready to try a class?</h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed">Tell us who is dancing and what they would like to try. Toolieka will get back to you.</p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/contact" className="btn btn-primary">Book a trial class</Link>
-            <a href={`tel:${s.phone}`} className="btn btn-ghost">{s.phoneDisplay}</a>
+        <div className="mx-auto max-w-[1280px] px-5 py-16 text-center sm:px-8 md:py-20">
+          <h2 className="display mx-auto max-w-3xl text-[clamp(2rem,5vw,3.4rem)]">Contact Information</h2>
+          <div className="mx-auto mt-8 flex max-w-md flex-col items-center space-y-3 text-base sm:text-lg font-bold">
+            <p>
+              Email:{" "}
+              <a href="mailto:tlobcali@gmail.com" className="underline underline-offset-4 hover:opacity-80">
+                tlobcali@gmail.com
+              </a>
+            </p>
+            <p>
+              WhatsApp Chat:{" "}
+              <a
+                href="https://wa.me/12242583880"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:opacity-80"
+              >
+                224.258.3880
+              </a>
+            </p>
+            <p>Ohio, United States</p>
+            <p>Hours of enquiry: Mon - Sun 10 am to 10 pm</p>
           </div>
         </div>
       </section>
