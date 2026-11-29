@@ -188,19 +188,24 @@ export default async function About() {
               <dd className="mt-2 font-bold text-[#f5f0e8]">Across the USA</dd>
             </div>
             <div className="rounded-2xl border border-[#2a241b] bg-[#14120e] p-6">
-              <dt className="kicker !text-marigold">Instagram</dt>
+              <dt className="kicker !text-marigold">Social Media</dt>
               <dd className="mt-2">
-                <ul className="space-y-1">
-                  {site.instagram.map((ig) => (
-                    <li key={ig.handle}>
-                      <a
-                        href={ig.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-bold text-[#f5f0e8] underline underline-offset-4 hover:text-marigold"
-                      >
-                        {ig.handle}
-                      </a>
+                <ul className="space-y-2 text-sm">
+                  {site.socialHandles.map((sItem) => (
+                    <li key={sItem.platform} className="text-[#f5f0e8]">
+                      <span className="font-semibold text-[#f5f0e8]/70">{sItem.platform}: </span>
+                      {sItem.url ? (
+                        <a
+                          href={sItem.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold underline underline-offset-4 hover:text-marigold"
+                        >
+                          {sItem.handle}
+                        </a>
+                      ) : (
+                        <span className="font-bold">{sItem.handle}</span>
+                      )}
                     </li>
                   ))}
                 </ul>

@@ -30,6 +30,11 @@ export const site = {
     { handle: "@choreographer_toolieka", url: "https://www.instagram.com/choreographer_toolieka/" },
     { handle: "@tea_t_tee_", url: "https://www.instagram.com/tea_t_tee_/" },
   ],
+  socialHandles: [
+    { platform: "Instagram", handle: "tlob_usa", url: "https://www.instagram.com/tlob_usa" },
+    { platform: "Facebook", handle: "The Legends of Bollywood", url: null },
+    { platform: "YouTube", handle: "The Legends of Bollywood", url: null },
+  ],
   /**
    * Set NEXT_PUBLIC_SITE_URL on the host. Until then a Vercel deployment uses its own production
    * address, so link previews (og:image) and canonical links work on the address people are given —
