@@ -66,6 +66,11 @@ const shown = (ph: Photo) => childrenPhotosCleared || !ph.showsChildren;
 export const heroPhoto: Photo = photos.natarajaStage;
 
 const newOnStagePhotos: readonly Photo[] = [
+  p("on-stage/warriors-united-stage.jpg", 1024, 768, "Toolieka in white suit with classical dancers on stage in front of Warriors United backdrop"),
+  p("on-stage/flags-grand-stage.jpg", 1024, 640, "Grand stage performance with colourful flags and The Legends of Bollywood backdrop"),
+  p("on-stage/skyline-ruffles-four.jpg", 576, 1024, "Four dancers in black-and-white ruffled outfits posing in front of city skyline windows"),
+  p("on-stage/best-teacher-trio.jpg", 893, 1024, "Toolieka smiling with two students"),
+  p("on-stage/green-mic-kids-stage.jpg", 1024, 682, "Toolieka in emerald green speaking on stage with young dancers"),
   p("on-stage/lawn-black-gold.jpg", 1024, 576, "Young dancers in black tops and gold-orange dhotis with crowns posing outdoors"),
   p("on-stage/lawn-yellow-purple.jpg", 1024, 576, "Young dancers in yellow and purple traditional costumes posing outdoors"),
   p("on-stage/lawn-silver-blue.jpg", 1024, 576, "Dancers in silver and blue lehengas striking classical poses outdoors"),
