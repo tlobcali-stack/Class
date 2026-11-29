@@ -9,6 +9,7 @@ export default function Footer({ showJournal: _showJournal = false, settings: _s
   const pathname = usePathname();
   const isEventsPage = pathname === "/events" || pathname.startsWith("/events/");
   const isGalleryPage = pathname === "/gallery" || pathname.startsWith("/gallery/");
+  const isContactPage = pathname === "/contact" || pathname.startsWith("/contact/");
 
   const image = isEventsPage
     ? {
@@ -24,12 +25,19 @@ export default function Footer({ showJournal: _showJournal = false, settings: _s
           width: 640,
           height: 427,
         }
-      : {
-          src: "/images/trophies-stage-bottom.jpg",
-          alt: `${site.brand} performers celebrating on stage with trophies`,
-          width: 1024,
-          height: 768,
-        };
+      : isContactPage
+        ? {
+            src: "/images/flags-contact-bottom.jpg",
+            alt: "Grand stage performance with colourful flags and The Legends of Bollywood backdrop",
+            width: 1024,
+            height: 640,
+          }
+        : {
+            src: "/images/trophies-stage-bottom.jpg",
+            alt: `${site.brand} performers celebrating on stage with trophies`,
+            width: 1024,
+            height: 768,
+          };
 
   return (
     <footer className="bg-[#0c0c11] pb-20 md:pb-0">
