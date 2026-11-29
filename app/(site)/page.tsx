@@ -44,7 +44,7 @@ export default async function Home() {
   return (
     <>
       {/* ══ HERO: Unified Card matching format with original video ══ */}
-      <section data-surface="cream" className="overflow-hidden pt-4 pb-14 sm:pt-6 sm:pb-20">
+      <section data-surface="cream" className="overflow-hidden pt-4 pb-8 sm:pt-6 sm:pb-10">
         <div className="mx-auto max-w-[940px] px-4 sm:px-6">
           <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-[#14120e] p-5 sm:p-8 md:p-10 shadow-2xl border border-[#2a241b]">
             {/* Ambient golden glow */}
@@ -86,14 +86,14 @@ export default async function Home() {
 
       {/* ══ YOUR TEACHER: MEET TOOLIEKA (Mockup Layout) ══ */}
       <section className="bg-[#11132a] text-white border-t border-white/10">
-        <div className="mx-auto max-w-[1140px] px-5 py-20 sm:px-8 md:py-28">
-          {/* Top 2-Column Split: Heading + Arched Photo (Left) & Bio/Stats (Right) */}
-          <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:gap-16">
-            {/* Left: Meet your dance guru / Ms. Toolieka + Arched Performance Photo Frame + 13+ Badge */}
-            <div className="mx-auto w-full max-w-[360px] sm:max-w-[390px]">
-              <div className="mb-6 sm:mb-8">
+        <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 md:py-14">
+          {/* Top 2-Column Split: Heading + Big Arched Photo (Left Corner) & Bio/Stats (Right) */}
+          <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
+            {/* Left: Meet your dance guru / Ms. Toolieka + Big Arched Performance Photo Frame + 13+ Badge */}
+            <div className="w-full">
+              <div className="mb-4 sm:mb-5">
                 <p className="font-serif italic text-lg sm:text-xl text-[#f2b631]">Meet your dance guru</p>
-                <h2 className="mt-2 text-[clamp(2.5rem,5vw,4rem)] font-black tracking-tight text-white leading-[0.95]">
+                <h2 className="mt-1 text-[clamp(2.4rem,4.5vw,3.6rem)] font-black tracking-tight text-white leading-[0.95]">
                   Ms. Toolieka
                 </h2>
               </div>
@@ -102,22 +102,22 @@ export default async function Home() {
                 {/* Subtle Gold Arch Outline Offset */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-2.5 -left-2.5 right-3 bottom-2 rounded-t-[12rem] rounded-b-lg border border-[#f2b631]/45"
+                  className="pointer-events-none absolute -top-2.5 -left-2.5 right-3 bottom-2 rounded-t-[16rem] rounded-b-xl border border-[#f2b631]/45"
                 />
                 {/* Main Arched Photo */}
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[12rem] rounded-b-lg bg-[#191c3a] shadow-2xl">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[16rem] rounded-b-xl bg-[#191c3a] shadow-2xl">
                   <Image
                     src="/images/nataraja-hero.jpg"
                     alt="Toolieka Prakash Nikam performing on stage"
                     fill
                     className="object-cover object-top"
-                    sizes="(min-width: 1024px) 390px, 85vw"
+                    sizes="(min-width: 1024px) 580px, 92vw"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11132a]/60 via-transparent to-transparent" />
                 </div>
 
                 {/* Floating 13+ Years Badge */}
-                <div className="absolute -bottom-3 -right-2 sm:bottom-3 sm:-right-5 z-20 rounded-2xl bg-[#f2b631] px-5 py-4 text-left text-[#11132a] shadow-2xl">
+                <div className="absolute -bottom-3 -right-2 sm:bottom-4 sm:-right-4 z-20 rounded-2xl bg-[#f2b631] px-5 py-4 text-left text-[#11132a] shadow-2xl">
                   <p className="text-3xl sm:text-4xl font-black leading-none tracking-tight">13+</p>
                   <p className="mt-1 text-[0.7rem] sm:text-xs font-bold leading-tight">
                     years in
@@ -160,7 +160,7 @@ export default async function Home() {
           </div>
 
           {/* Middle: Career Timeline */}
-          <div className="mt-20 sm:mt-24">
+          <div className="mt-12 sm:mt-14">
             <div>
               <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                 A thriving Creative Journey and the Rising Artistic Arc....
@@ -204,7 +204,7 @@ export default async function Home() {
           </div>
 
           {/* Bottom: Yellow Spotlight Banner */}
-          <div className="mt-16 sm:mt-20 flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#f2b631] p-7 text-[#11132a] shadow-2xl sm:p-10 md:flex-row md:items-center md:px-12">
+          <div className="mt-10 sm:mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#f2b631] p-7 text-[#11132a] shadow-2xl sm:p-10 md:flex-row md:items-center md:px-12">
             <div>
               <p className="font-serif italic text-xs sm:text-sm font-medium text-[#11132a]/85">
                 Your spotlight moment starts here
