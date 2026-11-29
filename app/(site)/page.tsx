@@ -54,16 +54,18 @@ export default async function Home() {
       {/* ══ YOUR TEACHER: MEET TOOLIEKA (Mockup Layout) ══ */}
       <section className="bg-[#11132a] text-white border-t border-white/10">
         <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 md:py-14">
-          {/* Top 2-Column Split: Heading + Arched Photo (Left Corner) & Bio/Stats (Right) */}
+          {/* Top Left Heading */}
+          <div className="mb-6 sm:mb-8 text-left">
+            <p className="font-serif italic text-lg sm:text-xl text-[#f2b631]">Meet your dance guru</p>
+            <h2 className="mt-1 text-[clamp(2.4rem,4.5vw,3.6rem)] font-black tracking-tight text-white leading-[0.95]">
+              Ms. Toolieka
+            </h2>
+          </div>
+
+          {/* 2-Column Split: Centered Arched Photo (Left) & Bio/Stats (Right) */}
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
-            {/* Left: Meet your dance guru / Ms. Toolieka + Arched Performance Photo Frame + 13+ Badge */}
+            {/* Left: Centered Arched Performance Photo Frame + 13+ Badge */}
             <div className="mx-auto w-full max-w-[440px]">
-              <div className="mb-4 sm:mb-5">
-                <p className="font-serif italic text-lg sm:text-xl text-[#f2b631]">Meet your dance guru</p>
-                <h2 className="mt-1 text-[clamp(2.4rem,4.5vw,3.6rem)] font-black tracking-tight text-white leading-[0.95]">
-                  Ms. Toolieka
-                </h2>
-              </div>
 
               <div className="relative w-full">
                 {/* Subtle Gold Arch Outline Offset */}
