@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
 import MediaGrid from "@/components/MediaGrid";
 import MediaFrame from "@/components/MediaFrame";
-import { loadSection, type SiteMedia } from "@/lib/media-source";
+import { loadSection } from "@/lib/media-source";
 import { loadSettings } from "@/lib/settings-source";
 import { onScreenPhotos } from "@/lib/photos";
 import Image from "next/image";
+
+const globalRecognitionItems = [
+  {
+    src: "/images/recognition/cda-logo.jpg",
+    alt: "Cine Dancers' Association (ESTD. 1955)",
+  },
+  {
+    src: "/images/recognition/cid-unesco.jpg",
+    alt: "CID at UNESCO — The United Nations Of Dance",
+  },
+  {
+    src: "/images/recognition/cintaa-logo.png",
+    alt: "CINTAA — Cine & TV Artistes' Association",
+  },
+] as const;
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -14,10 +29,9 @@ export const metadata: Metadata = {
 
 /** What the gallery shows and in what order is set in the admin panel (Layout → each gallery section). */
 export default async function Gallery() {
-  const [main, onStage, recognition, s] = await Promise.all([
+  const [main, onStage, s] = await Promise.all([
     loadSection("gallery"),
     loadSection("home_on_stage"),
-    loadSection("recognition"),
     loadSettings(),
   ]);
   const stageText = s.childrenPhotosCleared
@@ -96,20 +110,28 @@ export default async function Gallery() {
             </li>
           </ul>
         </section>
-        <MoreSection id="recognition" title="Recognition." line="Her International Dance Council (CID) membership and the associations she belongs to." items={recognition} contain />
-      </div>
-    </section>
-  );
-}
-
-function MoreSection({ id, title, line, items, contain = false }: { id: string; title: string; line: string; items: SiteMedia[]; contain?: boolean }) {
-  if (items.length === 0) return null;
-  return (
-    <section aria-labelledby={id} className="mt-20 border-t-2 border-plum pt-12">
-      <h2 id={id} className="display text-[clamp(1.8rem,4vw,2.8rem)]">{title}</h2>
-      <p className="mt-4 max-w-2xl leading-relaxed text-plum/80">{line}</p>
-      <div className="mt-8">
-        <MediaGrid items={items} contain={contain} />
+        <section aria-labelledby="global-recognition" className="mt-20 border-t-2 border-plum pt-12">
+          <h2 id="global-recognition" className="display text-[clamp(1.8rem,4vw,2.8rem)]">Global Recognition</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-plum/80">
+            Her International Dance Council (CID) membership and the associations she belongs to.
+          </p>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-3">
+            {globalRecognitionItems.map((item) => (
+              <li
+                key={item.src}
+                className="relative aspect-[4/3] overflow-hidden rounded-2xl border-2 border-marigold/60 bg-[#07070a] p-4 shadow-xl"
+              >
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  className="object-contain p-3"
+                  sizes="(min-width: 640px) 30vw, 90vw"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </section>
   );
