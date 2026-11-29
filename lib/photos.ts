@@ -117,6 +117,8 @@ const excludedGalleryFiles = new Set([
   "gallery-34.jpg",
   "gallery-5.jpg",
   "gallery-11.jpg",
+  // Removed per request
+  "gallery-55.jpg",
 ]);
 
 const onStageSrcs = new Set(onStage.photos.map((ph) => ph.src));

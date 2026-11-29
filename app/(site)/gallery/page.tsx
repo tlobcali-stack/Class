@@ -12,12 +12,10 @@ export const metadata: Metadata = {
 
 /** What the gallery shows and in what order is set in the admin panel (Layout → each gallery section). */
 export default async function Gallery() {
-  const [main, onStage, screen, recognition, earlier, s] = await Promise.all([
+  const [main, onStage, recognition, s] = await Promise.all([
     loadSection("gallery"),
     loadSection("home_on_stage"),
-    loadSection("on_screen"),
     loadSection("recognition"),
-    loadSection("earlier_website"),
     loadSettings(),
   ]);
   const stageText = s.childrenPhotosCleared
@@ -65,19 +63,13 @@ export default async function Gallery() {
           <MediaGrid items={main} />
         </div>
 
-        <MoreSection
-          id="on-screen"
-          title="On screen."
-          line="Stills from films, television and stage shows Toolieka has appeared in. These are small frames from the original broadcasts and posters; the rights belong to their producers."
-          items={screen}
-        />
+        <section aria-labelledby="on-screen" className="mt-20 border-t-2 border-plum pt-12">
+          <h2 id="on-screen" className="display text-[clamp(1.8rem,4vw,2.8rem)]">On screen.</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-plum/80">
+            Stills from films, television and stage shows Toolieka has appeared in. These are small frames from the original broadcasts and posters; the rights belong to their producers.
+          </p>
+        </section>
         <MoreSection id="recognition" title="Recognition." line="Her International Dance Council (CID) membership and the associations she belongs to." items={recognition} contain />
-        <MoreSection
-          id="earlier-website"
-          title="From the earlier TLOB website."
-          line="Images that appeared on the previous version of this website. Several are stock photography used to illustrate dance styles and services, not photos of TLOB classes."
-          items={earlier}
-        />
       </div>
     </section>
   );
