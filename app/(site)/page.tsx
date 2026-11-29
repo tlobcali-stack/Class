@@ -133,8 +133,11 @@ export default async function Home() {
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight text-[#11132a]">
               Your spotlight moment starts here
             </h3>
-            <p className="mt-2 text-base sm:text-lg md:text-xl font-bold text-[#11132a]/90">
-              Authentic Bollywood. Professional Experience. Your moment to Dazzle!
+            <p className="mt-2.5 text-base sm:text-lg md:text-xl font-bold text-[#11132a]/90">
+              Authentic Bollywood. Professional Experience.
+            </p>
+            <p className="mt-1 text-base sm:text-lg md:text-xl font-extrabold text-[#11132a]">
+              Your moment to Dazzle!
             </p>
           </div>
         </div>
