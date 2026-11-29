@@ -87,45 +87,50 @@ export default async function Home() {
       {/* ══ YOUR TEACHER: MEET TOOLIEKA (Mockup Layout) ══ */}
       <section className="bg-[#11132a] text-white border-t border-white/10">
         <div className="mx-auto max-w-[1140px] px-5 py-20 sm:px-8 md:py-28">
-          {/* Top 2-Column Split: Arched Photo + Bio/Stats */}
+          {/* Top 2-Column Split: Heading + Arched Photo (Left) & Bio/Stats (Right) */}
           <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:gap-16">
-            {/* Left: Arched Performance Photo Frame + 13+ Badge */}
-            <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[390px]">
-              {/* Subtle Gold Arch Outline Offset */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-2.5 -left-2.5 right-3 bottom-2 rounded-t-[12rem] rounded-b-lg border border-[#f2b631]/45"
-              />
-              {/* Main Arched Photo */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[12rem] rounded-b-lg bg-[#191c3a] shadow-2xl">
-                <Image
-                  src="/images/nataraja-hero.jpg"
-                  alt="Toolieka Prakash Nikam performing on stage"
-                  fill
-                  className="object-cover object-top"
-                  sizes="(min-width: 1024px) 390px, 85vw"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11132a]/60 via-transparent to-transparent" />
+            {/* Left: Meet your dance guru / Ms. Toolieka + Arched Performance Photo Frame + 13+ Badge */}
+            <div className="mx-auto w-full max-w-[360px] sm:max-w-[390px]">
+              <div className="mb-6 sm:mb-8">
+                <p className="font-serif italic text-lg sm:text-xl text-[#f2b631]">Meet your dance guru</p>
+                <h2 className="mt-2 text-[clamp(2.5rem,5vw,4rem)] font-black tracking-tight text-white leading-[0.95]">
+                  Ms. Toolieka
+                </h2>
               </div>
 
-              {/* Floating 13+ Years Badge */}
-              <div className="absolute -bottom-3 -right-2 sm:bottom-3 sm:-right-5 z-20 rounded-2xl bg-[#f2b631] px-5 py-4 text-left text-[#11132a] shadow-2xl">
-                <p className="text-3xl sm:text-4xl font-black leading-none tracking-tight">13+</p>
-                <p className="mt-1 text-[0.7rem] sm:text-xs font-bold leading-tight">
-                  years in
-                  <br />
-                  film &amp; stage
-                </p>
+              <div className="relative w-full">
+                {/* Subtle Gold Arch Outline Offset */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-2.5 -left-2.5 right-3 bottom-2 rounded-t-[12rem] rounded-b-lg border border-[#f2b631]/45"
+                />
+                {/* Main Arched Photo */}
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[12rem] rounded-b-lg bg-[#191c3a] shadow-2xl">
+                  <Image
+                    src="/images/nataraja-hero.jpg"
+                    alt="Toolieka Prakash Nikam performing on stage"
+                    fill
+                    className="object-cover object-top"
+                    sizes="(min-width: 1024px) 390px, 85vw"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11132a]/60 via-transparent to-transparent" />
+                </div>
+
+                {/* Floating 13+ Years Badge */}
+                <div className="absolute -bottom-3 -right-2 sm:bottom-3 sm:-right-5 z-20 rounded-2xl bg-[#f2b631] px-5 py-4 text-left text-[#11132a] shadow-2xl">
+                  <p className="text-3xl sm:text-4xl font-black leading-none tracking-tight">13+</p>
+                  <p className="mt-1 text-[0.7rem] sm:text-xs font-bold leading-tight">
+                    years in
+                    <br />
+                    film &amp; stage
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Right: Meet your dance guru / Ms. Toolieka */}
+            {/* Right: Bio, Stat Bar & Action Button */}
             <div>
-              <p className="font-serif italic text-lg sm:text-xl text-[#f2b631]">Meet your dance guru</p>
-              <h2 className="mt-2 text-[clamp(2.8rem,5.5vw,4.5rem)] font-black tracking-tight text-white leading-[0.95]">
-                Ms. Toolieka
-              </h2>
-              <p className="mt-6 text-lg sm:text-xl font-bold leading-snug text-white">
+              <p className="text-lg sm:text-xl font-bold leading-snug text-white">
                 Learn Bollywood dance from someone who has performed it for the camera — and on international stages.
               </p>
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/75">
