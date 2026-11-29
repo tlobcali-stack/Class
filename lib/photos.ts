@@ -66,12 +66,23 @@ const shown = (ph: Photo) => childrenPhotosCleared || !ph.showsChildren;
 export const heroPhoto: Photo = photos.natarajaStage;
 
 const newOnStagePhotos: readonly Photo[] = [
+  p("on-stage/lawn-black-gold.jpg", 1024, 576, "Young dancers in black tops and gold-orange dhotis with crowns posing outdoors"),
+  p("on-stage/lawn-yellow-purple.jpg", 1024, 576, "Young dancers in yellow and purple traditional costumes posing outdoors"),
+  p("on-stage/lawn-silver-blue.jpg", 1024, 576, "Dancers in silver and blue lehengas striking classical poses outdoors"),
+  p("on-stage/team-black-rhinestone.jpg", 1024, 768, "Performance team in black rhinestone tops backstage"),
+  p("on-stage/lawn-folk-blue.jpg", 1024, 576, "Dancers in blue and gold folk costumes posing outdoors"),
+  p("on-stage/matrix-stage-solo.jpg", 1024, 682, "Toolieka performing on stage at The Matrix Club in a red lehenga"),
+  p("on-stage/matrix-stage-hosts.jpg", 1024, 682, "Toolieka speaking on stage at The Matrix Club"),
+  p("on-stage/melody-stage-group.jpg", 1024, 682, "Toolieka and performers on stage in front of Melody Production & Sound backdrop"),
+  p("on-stage/djsunny-stage-group.jpg", 1024, 682, "Group performance team in colourful traditional outfits on stage"),
+  p("on-stage/peacock-stage.jpg", 1024, 768, "Dancers in peacock-feather and colourful classical costumes performing on stage"),
+  p("on-stage/green-stage-ensemble.jpg", 1024, 413, "Toolieka in emerald green outfit with dancers in green and white on stage"),
   p("on-stage/silver-kicks.jpg", 576, 1024, "Four dancers in silver sequined outfits striking high-kick poses in front of wooden doors"),
   p("on-stage/black-team-trophy.jpg", 1024, 768, "Toolieka and her performance team in black outfits with a trophy"),
   p("on-stage/studio-circle.jpg", 1024, 768, "Students in traditional costumes standing in a circle with Toolieka in the studio"),
   p("on-stage/silver-team-four.jpg", 576, 1024, "Toolieka with four young dancers in silver sequined costumes"),
   p("on-stage/silver-doors.jpg", 576, 1024, "Four dancers in silver sequined outfits posing in front of wooden doors"),
-  ...["gallery-17.jpg", "gallery-42.jpg", "gallery-56.jpg", "gallery-19.jpg", "extra-white-jackets-stairs.jpg"]
+  ...["gallery-17.jpg", "gallery-42.jpg", "gallery-44.jpg", "gallery-56.jpg", "gallery-19.jpg", "extra-white-jackets-stairs.jpg"]
     .map((file) => tlobLibrary.find((l) => l.file === file))
     .filter((l): l is LibraryPhoto => Boolean(l))
     .map(fromLibrary),
@@ -100,6 +111,7 @@ const excludedGalleryFiles = new Set([
   // Near-duplicates of new On Stage uploads
   "gallery-34.jpg",
   "gallery-5.jpg",
+  "gallery-11.jpg",
 ]);
 
 const onStageSrcs = new Set(onStage.photos.map((ph) => ph.src));
