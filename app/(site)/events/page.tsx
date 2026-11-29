@@ -93,31 +93,27 @@ export default async function EventsPage() {
             ))}
           </div>
 
-          {/* ══ BEYOND THE CLASSROOM ══ */}
-          <div className="mt-8 sm:mt-10 rounded-2xl border border-[#3a3022] bg-[#14120e] p-6 sm:p-8 shadow-2xl">
+          {/* ══ BEYOND THE CLASSROOM & EVENT CONSULTATION (MERGED) ══ */}
+          <div className="mt-8 sm:mt-10 text-center rounded-2xl border-2 border-marigold/35 bg-[#14120e] p-6 sm:p-8 shadow-2xl">
             <p className="kicker !text-marigold">Beyond the Classroom</p>
-            <p className="display mt-2 text-[clamp(1.4rem,3vw,2.1rem)] !leading-[1.2] text-[#f9daac]">{beyondClass}</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn btn-primary !px-6">
-                Ask about an event
+            <h3 className="display mt-2 text-2xl sm:text-3xl font-extrabold text-[#f9daac]">
+              Have an upcoming event or celebration?
+            </h3>
+            <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base font-semibold text-[#f5f0e8]">
+              {beyondClass}
+            </p>
+            <p className="mx-auto mt-1.5 max-w-xl text-sm sm:text-base text-[#e6dfd3]">
+              Contact us for custom wedding choreography, corporate performances, or private workshop bookings.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link href="/contact" className="btn btn-primary !px-7">
+                Book Event Consultation
               </Link>
               {site.weddingsUrl && (
                 <a href={site.weddingsUrl} className="btn btn-ghost !px-6 border-[#f5f0e8]/35 !text-[#f5f0e8] hover:bg-white/10">
                   Wedding choreography
                 </a>
               )}
-            </div>
-          </div>
-
-          <div className="mt-8 sm:mt-10 text-center rounded-2xl border-2 border-marigold/35 bg-[#17140f] p-6 sm:p-8">
-            <h3 className="display text-xl sm:text-2xl font-extrabold text-marigold">Have an upcoming event or celebration?</h3>
-            <p className="mx-auto mt-2 max-w-xl text-sm sm:text-base text-[#f5f0e8]">
-              Contact us for custom wedding choreography, corporate performances, or private workshop bookings.
-            </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <Link href="/contact" className="btn btn-primary !px-7">
-                Book Event Consultation
-              </Link>
               <a href={`tel:${s.phone}`} className="btn btn-ghost !px-6 border-[#f5f0e8]/35 !text-[#f5f0e8] hover:bg-white/10">
                 Call {s.phoneDisplay}
               </a>
