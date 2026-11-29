@@ -41,10 +41,11 @@ export default async function Classes() {
     <>
       <section data-surface="cream">
         <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-14 sm:px-8 md:pt-20">
-          <p className="kicker rise">Classes</p>
-          <h1 className="display rise rise-2 mt-3 max-w-3xl text-[clamp(2.4rem,6.5vw,5rem)]">Find the right class.</h1>
-          <p className="rise rise-3 mt-6 max-w-2xl text-lg leading-relaxed">
-            Listed by who they are for. Each class shows its age or level, the day, and the time of day.
+          <h1 className="display rise text-[clamp(2.6rem,6.5vw,5rem)] font-black tracking-tight text-marigold">
+            Classes
+          </h1>
+          <p className="rise rise-2 mt-2 text-lg sm:text-xl font-semibold text-plum/85">
+            Find the right class.
           </p>
 
           {!confirmed && (
