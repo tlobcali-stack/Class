@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { bio } from "@/lib/content";
+import { loadSettings } from "@/lib/settings-source";
 import { site } from "@/lib/site";
 
 const globalRecognitionItems = [
@@ -58,7 +59,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-export default function About() {
+export default async function About() {
+  const s = await loadSettings();
   return (
     <>
       <section data-surface="cream">
@@ -154,13 +156,57 @@ export default function About() {
         </div>
       </section>
 
-      <section data-surface="sun">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 text-center sm:px-8 md:py-24">
-          <h2 className="display mx-auto max-w-2xl text-[clamp(2rem,5vw,3.6rem)]">Come and try a class.</h2>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <section data-surface="cream" aria-labelledby="contact-info" className="border-t border-white/10">
+        <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 md:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="kicker">Contact Information</p>
+              <h2 id="contact-info" className="display mt-2 text-[clamp(1.8rem,4vw,2.8rem)]">Get in touch.</h2>
+            </div>
             <Link href="/contact" className="btn btn-primary">Book a trial class</Link>
-            {site.weddingsUrl && <a href={site.weddingsUrl} className="btn btn-ghost">Wedding choreography →</a>}
           </div>
+
+          <dl className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border border-[#2a241b] bg-[#14120e] p-6">
+              <dt className="kicker !text-marigold">Call</dt>
+              <dd className="mt-2">
+                <a href={`tel:${s.phone}`} className="display text-2xl text-[#f5f0e8] hover:text-marigold">
+                  {s.phoneDisplay}
+                </a>
+              </dd>
+            </div>
+            <div className="rounded-2xl border border-[#2a241b] bg-[#14120e] p-6">
+              <dt className="kicker !text-marigold">Email</dt>
+              <dd className="mt-2">
+                <a href={`mailto:${s.email}`} className="break-all font-bold text-[#f5f0e8] underline underline-offset-4 hover:text-marigold">
+                  {s.email}
+                </a>
+              </dd>
+            </div>
+            <div className="rounded-2xl border border-[#2a241b] bg-[#14120e] p-6">
+              <dt className="kicker !text-marigold">Where</dt>
+              <dd className="mt-2 font-bold text-[#f5f0e8]">Across the USA</dd>
+            </div>
+            <div className="rounded-2xl border border-[#2a241b] bg-[#14120e] p-6">
+              <dt className="kicker !text-marigold">Instagram</dt>
+              <dd className="mt-2">
+                <ul className="space-y-1">
+                  {site.instagram.map((ig) => (
+                    <li key={ig.handle}>
+                      <a
+                        href={ig.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-[#f5f0e8] underline underline-offset-4 hover:text-marigold"
+                      >
+                        {ig.handle}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
     </>
