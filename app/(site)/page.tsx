@@ -1,15 +1,45 @@
 import Link from "next/link";
-import { bio, credentials } from "@/lib/content";
+import Image from "next/image";
 import { formatDate } from "@/lib/contentsathi/format.ts";
 import { excerpt, listPublished } from "@/lib/contentsathi/posts.ts";
-import { firstImage } from "@/lib/media-source";
 import { loadSettings } from "@/lib/settings-source";
-import MediaFrame from "@/components/MediaFrame";
 import HeroVideo from "@/components/HeroVideo";
 
+const careerTimeline = [
+  {
+    year: "2005",
+    title: "Lead dancer, international musicals",
+    body: "Headlining productions in front of live audiences abroad.",
+    current: false,
+  },
+  {
+    year: "2008",
+    title: "Cine Dancers Association of Indian Film Industry",
+    body: "A recognised member of Bollywood's professional dancers' body.",
+    current: false,
+  },
+  {
+    year: "2014",
+    title: "Began teaching in the USA",
+    body: "Since then, more than 5,000 students have learned with her.",
+    current: false,
+  },
+  {
+    year: "2015",
+    title: "UNESCO / CID Paris certified",
+    body: "Certified through the International Dance Council in Paris.",
+    current: false,
+  },
+  {
+    year: "Today",
+    title: "Teaching you",
+    body: "Bringing film-set technique and expression into every class.",
+    current: true,
+  },
+] as const;
+
 export default async function Home() {
-  const posts = (await listPublished()).slice(0, 3);
-  const [s, hero, aboutPhoto] = await Promise.all([loadSettings(), firstImage("home_hero"), firstImage("about")]);
+  const [posts, s] = await Promise.all([listPublished().then((all) => all.slice(0, 3)), loadSettings()]);
 
   return (
     <>
@@ -54,25 +84,147 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ══ MEET TOOLIEKA ══ */}
-      <section data-surface="warm">
-        <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className="relative mx-auto aspect-[2/3] w-full max-w-md overflow-hidden rounded-[1.75rem] border-4 border-plum">
-            <MediaFrame m={aboutPhoto} sizes="(min-width: 1024px) 34vw, 92vw" />
+      {/* ══ YOUR TEACHER: MEET TOOLIEKA (Mockup Layout) ══ */}
+      <section className="bg-[#11132a] text-white border-t border-white/10">
+        <div className="mx-auto max-w-[1140px] px-5 py-20 sm:px-8 md:py-28">
+          {/* Top 2-Column Split: Arched Photo + Bio/Stats */}
+          <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:gap-16">
+            {/* Left: Arched Performance Photo Frame + 13+ Badge */}
+            <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[390px]">
+              {/* Subtle Gold Arch Outline Offset */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-2.5 -left-2.5 right-3 bottom-2 rounded-t-[12rem] rounded-b-lg border border-[#f2b631]/45"
+              />
+              {/* Main Arched Photo */}
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[12rem] rounded-b-lg bg-[#191c3a] shadow-2xl">
+                <Image
+                  src="/images/nataraja-hero.jpg"
+                  alt="Toolieka Prakash Nikam performing on stage"
+                  fill
+                  className="object-cover object-top"
+                  sizes="(min-width: 1024px) 390px, 85vw"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11132a]/60 via-transparent to-transparent" />
+              </div>
+
+              {/* Floating 13+ Years Badge */}
+              <div className="absolute -bottom-3 -right-2 sm:bottom-3 sm:-right-5 z-20 rounded-2xl bg-[#f2b631] px-5 py-4 text-left text-[#11132a] shadow-2xl">
+                <p className="text-3xl sm:text-4xl font-black leading-none tracking-tight">13+</p>
+                <p className="mt-1 text-[0.7rem] sm:text-xs font-bold leading-tight">
+                  years in
+                  <br />
+                  film &amp; stage
+                </p>
+              </div>
+            </div>
+
+            {/* Right: Your teacher / Meet Toolieka */}
+            <div>
+              <p className="font-serif italic text-lg sm:text-xl text-[#f2b631]">Your teacher</p>
+              <h2 className="mt-2 text-[clamp(2.8rem,5.5vw,4.5rem)] font-black tracking-tight text-white leading-[0.95]">
+                Meet
+                <br />
+                Toolieka.
+              </h2>
+              <p className="mt-6 text-lg sm:text-xl font-bold leading-snug text-white">
+                Learn Bollywood dance from someone who has performed it for the camera — and on international stages.
+              </p>
+              <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/75">
+                Toolieka is an accomplished Bollywood film-industry performer, known for her grace, striking movement, and winsome nuance. In her classes, you learn the same expression and stage presence she brings to set.
+              </p>
+
+              {/* 5,000+ Stat Bar */}
+              <div className="mt-7 flex items-center gap-5 border-y border-white/15 py-5">
+                <span className="text-3xl sm:text-4xl font-black tracking-tight text-[#f2b631]">5,000+</span>
+                <span className="text-xs sm:text-sm font-bold leading-snug text-white">
+                  students taught across the USA
+                  <br />
+                  since 2014
+                </span>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/classes"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#f2b631] px-7 py-3 text-sm font-extrabold text-[#11132a] shadow-lg transition-transform hover:scale-105"
+                >
+                  Join a class →
+                </Link>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center rounded-full border border-white/60 px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
+                >
+                  Read her story
+                </Link>
+              </div>
+            </div>
           </div>
-          <div>
-            <p className="kicker">Your teacher</p>
-            <h2 className="display mt-3 text-[clamp(2rem,5vw,3.4rem)]">Meet Toolieka.</h2>
-            <p className="mt-6 text-lg leading-relaxed">{bio.lead}</p>
-            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t-2 border-plum pt-8">
-              {credentials.map((c) => (
-                <div key={c.label}>
-                  <dt className="display text-4xl text-magenta">{c.value}</dt>
-                  <dd className="mt-1 text-sm font-bold leading-snug">{c.label}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/about" className="btn btn-ghost mt-9">Read her story</Link>
+
+          {/* Middle: A career built on stage and screen (Horizontal Timeline) */}
+          <div className="mt-20 sm:mt-24">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                A career built on stage and screen
+              </h3>
+              <p className="font-serif italic text-sm sm:text-base text-[#f2b631]">
+                the credentials behind every class
+              </p>
+            </div>
+
+            <div className="relative mt-8 pt-2">
+              {/* Connecting Horizontal Line */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[1.05rem] left-2 right-0 hidden h-px bg-[#f2b631]/35 lg:block"
+              />
+              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+                {careerTimeline.map((item) => (
+                  <div key={item.year} className="relative">
+                    {/* Timeline Node Circle */}
+                    <div
+                      className={`relative z-10 mb-4 h-4 w-4 rounded-full ${
+                        item.current
+                          ? "bg-[#f2b631] shadow-md shadow-[#f2b631]/40"
+                          : "border-2 border-[#f2b631] bg-[#11132a]"
+                      }`}
+                    />
+                    <p
+                      className={`text-3xl sm:text-[2rem] font-black tracking-tight ${
+                        item.current ? "text-white" : "text-[#f2b631]"
+                      }`}
+                    >
+                      {item.year}
+                    </p>
+                    <p className="mt-2 text-sm sm:text-[0.95rem] font-bold leading-snug text-white">
+                      {item.title}
+                    </p>
+                    <p className="mt-2 text-xs sm:text-[0.82rem] leading-relaxed text-white/70">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom: Yellow Spotlight Banner */}
+          <div className="mt-16 sm:mt-20 flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#f2b631] p-7 text-[#11132a] shadow-2xl sm:p-10 md:flex-row md:items-center md:px-12">
+            <div>
+              <p className="font-serif italic text-xs sm:text-sm font-medium text-[#11132a]/85">
+                Your spotlight moment starts here
+              </p>
+              <h3 className="mt-1.5 max-w-2xl text-2xl sm:text-3xl font-black tracking-tight leading-tight text-[#11132a]">
+                Dance like the movies. Learn from someone who&apos;s been in them.
+              </h3>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#11132a] px-7 py-3.5 text-sm sm:text-base font-extrabold text-white shadow-lg transition-transform hover:scale-105"
+            >
+              Book your first class →
+            </Link>
           </div>
         </div>
       </section>
