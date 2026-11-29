@@ -3,7 +3,29 @@ import Link from "next/link";
 import { AUDIENCES, DAYS, DAY_NAMES, classesFor, classesOn } from "@/lib/classes";
 import { loadSchedule } from "@/lib/schedule-source";
 import { loadSettings } from "@/lib/settings-source";
-import { styles } from "@/lib/content";
+
+const danceStyles = [
+  {
+    name: "Semi Classical",
+    description:
+      "Semi-classical dance is a form of expression that requires your body to move widely while still retaining grace, speed, and expression. It’s interesting how this dance style deviates from what is referred to as a stylized structure in classical dance. Semi-classical dance styles don’t have as intricate or complex steps as pure classical styles. Students can easily learn these simpler semi-classical dances while maintaining the authenticity of the Indian dance form. It’s a unique combination of kathak, Bollywood & Indian Classical. An essential part of the semi-classical dance form is Mudras hand movements, Facial Expression, Footwork & understanding of Taal musical beats.",
+  },
+  {
+    name: "Bollywood",
+    description:
+      "This Indian dance style has emerged from the Hindi Film industry, which is known as Bollywood. It is a mixture of different dance styles. This style includes Indian Folk, Kathak, and modern dancing. Indian classical dance, as well as many other dance styles, are incorporated into the modern Bollywood dance style. The dance features numerous formations, beautiful natural settings or elaborates architectural settings, a sizable number of background dancers, and vibrant costumes. The Bollywood dance style is one of the most popular dance styles incorporating a fusion of almost dance styles in it.",
+  },
+  {
+    name: "Indian Folk - (Lavani, Garba-Raas, Ghoomar, Bhangra)",
+    description:
+      "The artistic gestures and postures of Indian folk dance are creating work that is accompanied by the rhythmic beats of vocal or instrumental music. Indian folk dance is simple without being naive and has a long history. The history of Indian folk dance goes back in history with many traditional dance forms accustomed to it. It is natural and novel to think of folk dance as expressing emotion. The overall impact of the overwhelming buoyancy of spirit and the eloquent, effortless prose outweighs the grace of the individual dancer or the virtuosity of the isolated prose.",
+  },
+  {
+    name: "Indo Fusion",
+    description:
+      "One of the most admired art forms in the nation is Indian Fusion Dance, which is a very intricate form of expression. To be adaptable to various genres of music, themes, and moods, the fusion dance style was developed. Fashion gradually began to provide more room for personal experimentation, spontaneity, and creativity. As a result, Indian Fusion Dance has gained popularity across the nation since its inception. The idea of Indian Fusion Dance is relatively new, and it has influenced several other performing arts disciplines, including music and theater.",
+  },
+] as const;
 
 export const metadata: Metadata = {
   title: "Classes",
@@ -52,16 +74,17 @@ export default async function Classes() {
       {/* ══ DANCE STYLES ══ */}
       <section data-surface="warm" className="border-t-2 border-plum">
         <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 md:py-20">
-          <p className="kicker !text-marigold">Dance Styles</p>
-          <h2 className="display mt-2 max-w-2xl text-[clamp(2rem,5vw,3.6rem)] text-[#f9daac]">Four ways to move.</h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {styles.map((st) => (
+          <h2 className="display text-[clamp(2.4rem,5.5vw,4.2rem)] font-black tracking-tight text-marigold">
+            Dance Styles
+          </h2>
+          <ul className="mt-8 grid gap-6 md:grid-cols-2">
+            {danceStyles.map((st) => (
               <li
                 key={st.name}
-                className="relative overflow-hidden rounded-2xl border border-[#2a241b] bg-[#14120e] p-6 shadow-xl transition-all hover:border-marigold/50"
+                className="relative overflow-hidden rounded-2xl border border-[#2a241b] bg-[#14120e] p-6 sm:p-8 shadow-xl transition-all hover:border-marigold/50"
               >
-                <p className="display text-2xl text-marigold">{st.name}</p>
-                <p className="mt-3 text-sm sm:text-base leading-relaxed text-cream/85">{st.line}</p>
+                <h3 className="display text-2xl sm:text-3xl font-extrabold text-[#f9daac]">{st.name}</h3>
+                <p className="mt-4 text-sm sm:text-base leading-relaxed text-cream/85">{st.description}</p>
               </li>
             ))}
           </ul>
