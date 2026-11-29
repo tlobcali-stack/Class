@@ -40,16 +40,16 @@ export default async function Classes() {
   return (
     <>
       <section data-surface="cream">
-        <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-14 sm:px-8 md:pt-20">
-          <h1 className="display rise text-[clamp(2.6rem,6.5vw,5rem)] font-black tracking-tight text-marigold">
+        <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-8 sm:px-8 md:pb-10 md:pt-10">
+          <h1 className="display rise text-[clamp(2rem,4vw,3rem)] font-black tracking-tight text-marigold">
             Classes
           </h1>
-          <p className="rise rise-2 mt-2 text-lg sm:text-xl font-semibold text-plum/85">
+          <p className="rise rise-2 mt-1.5 text-base sm:text-lg font-medium text-plum/80">
             Find the right class.
           </p>
 
           {!confirmed && (
-            <div role="note" className="rise rise-3 mt-8 max-w-2xl rounded-2xl border-2 border-plum bg-cream-warm p-5">
+            <div role="note" className="rise rise-3 mt-5 max-w-2xl rounded-2xl border-2 border-plum bg-cream-warm p-4 sm:p-5">
               <p className="font-extrabold">Call to confirm days and times.</p>
               <p className="mt-1 leading-relaxed">
                 This is the programme as it has been listed, and it can change. For the full schedule and class locations, call{" "}
@@ -64,7 +64,7 @@ export default async function Classes() {
             </p>
           )}
 
-          <nav aria-label="Jump to" className="rise rise-3 mt-8 flex flex-wrap gap-2.5">
+          <nav aria-label="Jump to" className="rise rise-3 mt-5 flex flex-wrap gap-2">
             {audiences.map((a) => (
               <a key={a.id} href={`#${a.id}`} className="chip hover:bg-plum hover:text-cream">{a.label}</a>
             ))}
@@ -74,11 +74,11 @@ export default async function Classes() {
 
       {/* ══ DANCE STYLES ══ */}
       <section data-surface="warm" className="border-t-2 border-plum">
-        <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 md:py-20">
-          <h2 className="display text-[clamp(2.4rem,5.5vw,4.2rem)] font-black tracking-tight text-marigold">
+        <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 md:py-12">
+          <h2 className="display text-[clamp(1.75rem,3.5vw,2.5rem)] font-black tracking-tight text-marigold">
             Dance Styles
           </h2>
-          <ul className="mt-8 grid gap-6 md:grid-cols-2">
+          <ul className="mt-6 grid gap-5 md:grid-cols-2">
             {danceStyles.map((st) => (
               <li
                 key={st.name}
