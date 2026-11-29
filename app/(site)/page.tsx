@@ -154,15 +154,12 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* Middle: A career built on stage and screen (Horizontal Timeline) */}
+          {/* Middle: Career Timeline */}
           <div className="mt-20 sm:mt-24">
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <div>
               <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                A career built on stage and screen
+                A thriving Creative Journey and the Rising Artistic Arc....
               </h3>
-              <p className="font-serif italic text-sm sm:text-base text-[#f2b631]">
-                the credentials behind every class
-              </p>
             </div>
 
             <div className="relative mt-8 pt-2">
