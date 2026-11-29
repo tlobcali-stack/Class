@@ -68,7 +68,15 @@ export const heroPhoto: Photo = photos.natarajaStage;
 /** The home page's "On stage" strip. The trophy line goes with the trophy photo. */
 export const onStage: { photos: readonly Photo[]; heading: string; line: string } = childrenPhotosCleared
   ? {
-      photos: [],
+      photos: [
+        p("on-stage/classical-purple-backdrop.jpg", 960, 714, "Dancers in colourful classical and folk costumes posing in front of a purple stage backdrop"),
+        p("on-stage/lawn-folk-blue-2.jpg", 1024, 576, "Dancers in blue and gold folk costumes posing outdoors"),
+        p("on-stage/lawn-black-gold-2.jpg", 1024, 576, "Young dancers in black tops and gold-orange dhotis with crowns posing outdoors"),
+        p("on-stage/lawn-yellow-purple-2.jpg", 1024, 576, "Young dancers in yellow and purple traditional costumes posing outdoors"),
+        p("on-stage/lawn-silver-blue-2.jpg", 1024, 576, "Dancers in silver and blue lehengas striking classical poses outdoors"),
+        p("on-stage/djsunny-stage-group-2.jpg", 1024, 682, "Group performance team in colourful traditional outfits on stage"),
+        p("on-stage/un-ahsa-stage-group.jpg", 959, 704, "Toolieka and performers at an international cultural event"),
+      ],
       heading: "Costumes, lights, and trophy days.",
       line: "Competition season — students bringing home trophies.",
     }
