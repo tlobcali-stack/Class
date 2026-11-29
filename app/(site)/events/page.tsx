@@ -15,7 +15,7 @@ const upcomingEvents = [
     title: "Annual Bollywood Dance Showcase 2026–27",
     category: "Recital & Stage Show",
     date: "Spring Season 2027",
-    location: "Bay Area / California Main Stage",
+    location: "Ohio, USA",
     description:
       "A grand theatrical celebration featuring students of all age groups, dazzling costumes, classical & fusion choreography, and special celebrity guest appearances.",
   },
