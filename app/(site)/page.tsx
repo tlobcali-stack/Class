@@ -129,11 +129,11 @@ export default async function Home() {
           </div>
 
           {/* Bottom: Yellow Spotlight Banner */}
-          <div className="mt-10 sm:mt-12 rounded-3xl bg-[#f2b631] p-7 text-center text-[#11132a] shadow-2xl sm:p-10 md:px-12">
+          <div className="mt-8 sm:mt-10 rounded-3xl bg-[#f2b631] px-6 py-6 text-center text-[#11132a] shadow-2xl sm:px-10 sm:py-8">
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight text-[#11132a]">
               Your spotlight moment starts here
             </h3>
-            <p className="mt-2.5 text-base sm:text-lg md:text-xl font-bold text-[#11132a]/90">
+            <p className="mt-2 text-base sm:text-lg md:text-xl font-bold text-[#11132a]/90">
               Authentic Bollywood. Professional Experience. Your moment to Dazzle!
             </p>
           </div>
@@ -169,9 +169,9 @@ export default async function Home() {
 
       {/* ══ CONTACT INFORMATION ══ */}
       <section data-surface="sun">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 text-center sm:px-8 md:py-20">
-          <h2 className="display mx-auto max-w-3xl text-[clamp(2rem,5vw,3.4rem)]">Contact Information</h2>
-          <div className="mx-auto mt-8 flex max-w-md flex-col items-center space-y-3 text-base sm:text-lg font-bold">
+        <div className="mx-auto max-w-[1280px] px-5 py-10 text-center sm:px-8 md:py-12">
+          <h2 className="display mx-auto max-w-3xl text-[clamp(2rem,4.5vw,3rem)]">Contact Information</h2>
+          <div className="mx-auto mt-5 flex max-w-md flex-col items-center space-y-2 text-base sm:text-lg font-bold">
             <p>
               Email:{" "}
               <a href="mailto:tlobcali@gmail.com" className="underline underline-offset-4 hover:opacity-80">
