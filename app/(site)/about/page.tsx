@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { bio, credentials } from "@/lib/content";
-import { firstImage } from "@/lib/media-source";
-import MediaFrame from "@/components/MediaFrame";
+import { bio } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const globalRecognitionItems = [
@@ -60,8 +58,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-export default async function About() {
-  const portrait = await firstImage("about");
+export default function About() {
   return (
     <>
       <section data-surface="cream">
@@ -76,8 +73,15 @@ export default async function About() {
           </div>
           <div className="rise rise-2 relative mx-auto w-full max-w-md lg:max-w-none">
             <div aria-hidden="true" className="absolute -bottom-4 -left-4 h-full w-full rounded-[1.75rem] bg-marigold shadow-[0_0_50px_rgba(245,168,0,0.35)]" />
-            <div className="relative aspect-[2/3] w-full overflow-hidden rounded-[1.75rem] border-4 border-plum shadow-2xl">
-              <MediaFrame m={portrait} priority sizes="(min-width: 1024px) 38vw, 92vw" />
+            <div className="relative aspect-square w-full overflow-hidden rounded-[1.75rem] border-4 border-plum shadow-2xl">
+              <Image
+                src="/images/about-portrait.jpg"
+                alt="Toolieka Prakash Nikam"
+                fill
+                priority
+                className="object-cover"
+                sizes="(min-width: 1024px) 38vw, 92vw"
+              />
             </div>
           </div>
         </div>
@@ -105,20 +109,6 @@ export default async function About() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section data-surface="plum">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 md:py-24">
-          <h2 className="display text-[clamp(1.8rem,4vw,3rem)]">Credentials</h2>
-          <dl className="mt-10 grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {credentials.map((c) => (
-              <div key={c.label} className="border-t-4 border-marigold pt-4">
-                <dt className="display text-5xl text-marigold">{c.value}</dt>
-                <dd className="mt-2 font-bold leading-snug">{c.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
