@@ -80,9 +80,9 @@ export default async function Gallery() {
         </div>
 
         <section aria-labelledby="on-screen" className="mt-20 border-t-2 border-plum pt-12">
-          <h2 id="on-screen" className="display text-[clamp(1.8rem,4vw,2.8rem)]">On screen.</h2>
+          <h2 id="on-screen" className="display text-[clamp(1.8rem,4vw,2.8rem)]">ON SCREEN &amp; ON STAGE</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-plum/80">
-            Stills from films, television and stage shows Toolieka has appeared in. These are small frames from the original broadcasts and posters; the rights belong to their producers.
+            Moments from films, television and live performances that have shaped Toolieka&apos;s journey in the Indian Film Industry &amp; beyond.
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
             {onScreenPhotos.map((ph) => (
