@@ -65,40 +65,15 @@ const shown = (ph: Photo) => childrenPhotosCleared || !ph.showsChildren;
 /** The home hero and the site's link-preview image. */
 export const heroPhoto: Photo = photos.natarajaStage;
 
-const newOnStagePhotos: readonly Photo[] = [
-  p("on-stage/warriors-united-stage.jpg", 1024, 768, "Toolieka in white suit with classical dancers on stage in front of Warriors United backdrop"),
-  p("on-stage/flags-grand-stage.jpg", 1024, 640, "Grand stage performance with colourful flags and The Legends of Bollywood backdrop"),
-  p("on-stage/skyline-ruffles-four.jpg", 576, 1024, "Four dancers in black-and-white ruffled outfits posing in front of city skyline windows"),
-  p("on-stage/green-mic-kids-stage.jpg", 1024, 682, "Toolieka in emerald green speaking on stage with young dancers"),
-  p("on-stage/lawn-black-gold.jpg", 1024, 576, "Young dancers in black tops and gold-orange dhotis with crowns posing outdoors"),
-  p("on-stage/lawn-yellow-purple.jpg", 1024, 576, "Young dancers in yellow and purple traditional costumes posing outdoors"),
-  p("on-stage/lawn-silver-blue.jpg", 1024, 576, "Dancers in silver and blue lehengas striking classical poses outdoors"),
-  p("on-stage/lawn-folk-blue.jpg", 1024, 576, "Dancers in blue and gold folk costumes posing outdoors"),
-  p("on-stage/matrix-stage-solo.jpg", 1024, 682, "Toolieka performing on stage at The Matrix Club in a red lehenga"),
-  p("on-stage/matrix-stage-hosts.jpg", 1024, 682, "Toolieka speaking on stage at The Matrix Club"),
-  p("on-stage/melody-stage-group.jpg", 1024, 682, "Toolieka and performers on stage in front of Melody Production & Sound backdrop"),
-  p("on-stage/djsunny-stage-group.jpg", 1024, 682, "Group performance team in colourful traditional outfits on stage"),
-  p("on-stage/peacock-stage.jpg", 1024, 768, "Dancers in peacock-feather and colourful classical costumes performing on stage"),
-  p("on-stage/green-stage-ensemble.jpg", 1024, 413, "Toolieka in emerald green outfit with dancers in green and white on stage"),
-  p("on-stage/silver-kicks.jpg", 576, 1024, "Four dancers in silver sequined outfits striking high-kick poses in front of wooden doors"),
-  p("on-stage/black-team-trophy.jpg", 1024, 768, "Toolieka and her performance team in black outfits with a trophy"),
-  p("on-stage/studio-circle.jpg", 1024, 768, "Students in traditional costumes standing in a circle with Toolieka in the studio"),
-  p("on-stage/silver-doors.jpg", 576, 1024, "Four dancers in silver sequined outfits posing in front of wooden doors"),
-  ...["gallery-17.jpg", "gallery-42.jpg", "gallery-44.jpg", "gallery-19.jpg", "extra-white-jackets-stairs.jpg"]
-    .map((file) => tlobLibrary.find((l) => l.file === file))
-    .filter((l): l is LibraryPhoto => Boolean(l))
-    .map(fromLibrary),
-];
-
 /** The home page's "On stage" strip. The trophy line goes with the trophy photo. */
 export const onStage: { photos: readonly Photo[]; heading: string; line: string } = childrenPhotosCleared
   ? {
-      photos: [...newOnStagePhotos, photos.orangeStage, photos.trophies2024, photos.whiteJackets, photos.magentaSarees],
+      photos: [],
       heading: "Costumes, lights, and trophy days.",
       line: "Competition season — students bringing home trophies.",
     }
   : {
-      photos: [photos.stageLights, photos.whiteJackets, photos.outdoor, photos.saree],
+      photos: [],
       heading: "Costumes, lights, and stage days.",
       line: "Performance teams on stage and in costume.",
     };
