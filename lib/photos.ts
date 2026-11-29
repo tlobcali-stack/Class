@@ -69,12 +69,10 @@ const newOnStagePhotos: readonly Photo[] = [
   p("on-stage/warriors-united-stage.jpg", 1024, 768, "Toolieka in white suit with classical dancers on stage in front of Warriors United backdrop"),
   p("on-stage/flags-grand-stage.jpg", 1024, 640, "Grand stage performance with colourful flags and The Legends of Bollywood backdrop"),
   p("on-stage/skyline-ruffles-four.jpg", 576, 1024, "Four dancers in black-and-white ruffled outfits posing in front of city skyline windows"),
-  p("on-stage/best-teacher-trio.jpg", 893, 1024, "Toolieka smiling with two students"),
   p("on-stage/green-mic-kids-stage.jpg", 1024, 682, "Toolieka in emerald green speaking on stage with young dancers"),
   p("on-stage/lawn-black-gold.jpg", 1024, 576, "Young dancers in black tops and gold-orange dhotis with crowns posing outdoors"),
   p("on-stage/lawn-yellow-purple.jpg", 1024, 576, "Young dancers in yellow and purple traditional costumes posing outdoors"),
   p("on-stage/lawn-silver-blue.jpg", 1024, 576, "Dancers in silver and blue lehengas striking classical poses outdoors"),
-  p("on-stage/team-black-rhinestone.jpg", 1024, 768, "Performance team in black rhinestone tops backstage"),
   p("on-stage/lawn-folk-blue.jpg", 1024, 576, "Dancers in blue and gold folk costumes posing outdoors"),
   p("on-stage/matrix-stage-solo.jpg", 1024, 682, "Toolieka performing on stage at The Matrix Club in a red lehenga"),
   p("on-stage/matrix-stage-hosts.jpg", 1024, 682, "Toolieka speaking on stage at The Matrix Club"),
@@ -85,9 +83,8 @@ const newOnStagePhotos: readonly Photo[] = [
   p("on-stage/silver-kicks.jpg", 576, 1024, "Four dancers in silver sequined outfits striking high-kick poses in front of wooden doors"),
   p("on-stage/black-team-trophy.jpg", 1024, 768, "Toolieka and her performance team in black outfits with a trophy"),
   p("on-stage/studio-circle.jpg", 1024, 768, "Students in traditional costumes standing in a circle with Toolieka in the studio"),
-  p("on-stage/silver-team-four.jpg", 576, 1024, "Toolieka with four young dancers in silver sequined costumes"),
   p("on-stage/silver-doors.jpg", 576, 1024, "Four dancers in silver sequined outfits posing in front of wooden doors"),
-  ...["gallery-17.jpg", "gallery-42.jpg", "gallery-44.jpg", "gallery-56.jpg", "gallery-19.jpg", "extra-white-jackets-stairs.jpg"]
+  ...["gallery-17.jpg", "gallery-42.jpg", "gallery-44.jpg", "gallery-19.jpg", "extra-white-jackets-stairs.jpg"]
     .map((file) => tlobLibrary.find((l) => l.file === file))
     .filter((l): l is LibraryPhoto => Boolean(l))
     .map(fromLibrary),
@@ -119,6 +116,7 @@ const excludedGalleryFiles = new Set([
   "gallery-11.jpg",
   // Removed per request
   "gallery-55.jpg",
+  "gallery-56.jpg",
 ]);
 
 const onStageSrcs = new Set(onStage.photos.map((ph) => ph.src));

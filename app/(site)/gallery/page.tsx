@@ -62,15 +62,6 @@ export default async function Gallery() {
                   <MediaFrame m={m} sizes="(min-width: 768px) 25vw, 46vw" />
                 </li>
               ))}
-              <li className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-marigold/60 bg-[#07070a] shadow-xl">
-                <video
-                  src="/videos/on-stage-clip.mov"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="h-full w-full object-cover"
-                />
-              </li>
             </ul>
           </div>
         )}
