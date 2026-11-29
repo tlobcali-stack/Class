@@ -197,8 +197,8 @@ export default async function Home() {
                 224.258.3880
               </a>
             </p>
-            <p>Ohio, United States</p>
-            <p>Hours of enquiry: Mon - Sun 10 am to 10 pm</p>
+            <p>OHIO, United States</p>
+            <p>Inquiries: Daily 10:00 AM - 10:00 PM</p>
           </div>
         </div>
       </section>
