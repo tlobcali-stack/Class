@@ -119,13 +119,11 @@ export default async function Home() {
               </div>
             </div>
 
-            {/* Right: Your teacher / Meet Toolieka */}
+            {/* Right: Meet your dance guru / Ms. Toolieka */}
             <div>
-              <p className="font-serif italic text-lg sm:text-xl text-[#f2b631]">Your teacher</p>
+              <p className="font-serif italic text-lg sm:text-xl text-[#f2b631]">Meet your dance guru</p>
               <h2 className="mt-2 text-[clamp(2.8rem,5.5vw,4.5rem)] font-black tracking-tight text-white leading-[0.95]">
-                Meet
-                <br />
-                Toolieka.
+                Ms. Toolieka
               </h2>
               <p className="mt-6 text-lg sm:text-xl font-bold leading-snug text-white">
                 Learn Bollywood dance from someone who has performed it for the camera — and on international stages.
