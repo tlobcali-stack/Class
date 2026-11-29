@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 export default async function Classes() {
   const s = await loadSettings();
   const { entries, confirmed, note } = await loadSchedule();
-  const audiences = AUDIENCES.filter((a) => classesFor(a.id, entries).length > 0);
+  const audiences = AUDIENCES.filter((a) => a.id !== "open" && classesFor(a.id, entries).length > 0);
   return (
     <>
       <section data-surface="cream">
