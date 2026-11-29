@@ -8,32 +8,42 @@ import type { SiteSettings } from "@/lib/settings-builtin";
 export default function Footer({ showJournal: _showJournal = false, settings: _s }: { showJournal?: boolean; settings: SiteSettings }) {
   const pathname = usePathname();
   const isEventsPage = pathname === "/events" || pathname.startsWith("/events/");
+  const isGalleryPage = pathname === "/gallery" || pathname.startsWith("/gallery/");
+
+  const image = isEventsPage
+    ? {
+        src: "/images/wedding-choreographer-events.jpg",
+        alt: "Your Wedding Choreographer Ms. Toolieka",
+        width: 1024,
+        height: 682,
+      }
+    : isGalleryPage
+      ? {
+          src: "/images/lavani-gallery-bottom.jpg",
+          alt: "Toolieka performing Lavani on stage in traditional nauvari saree",
+          width: 640,
+          height: 427,
+        }
+      : {
+          src: "/images/trophies-stage-bottom.jpg",
+          alt: `${site.brand} performers celebrating on stage with trophies`,
+          width: 1024,
+          height: 768,
+        };
 
   return (
     <footer className="bg-[#0c0c11] pb-20 md:pb-0">
       <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-8 sm:py-8">
         <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#2a241b] shadow-2xl">
-          {isEventsPage ? (
-            <Image
-              src="/images/wedding-choreographer-events.jpg"
-              alt="Your Wedding Choreographer Ms. Toolieka"
-              width={1024}
-              height={682}
-              quality={95}
-              className="block h-auto w-full object-cover"
-              sizes="(min-width: 1280px) 1216px, 94vw"
-            />
-          ) : (
-            <Image
-              src="/images/trophies-stage-bottom.jpg"
-              alt={`${site.brand} performers celebrating on stage with trophies`}
-              width={1024}
-              height={768}
-              quality={95}
-              className="block h-auto w-full object-cover"
-              sizes="(min-width: 1280px) 1216px, 94vw"
-            />
-          )}
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            quality={95}
+            className="block h-auto w-full object-cover"
+            sizes="(min-width: 1280px) 1216px, 94vw"
+          />
         </div>
       </div>
     </footer>
