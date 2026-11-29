@@ -84,7 +84,7 @@ export default async function Classes() {
                 className="relative overflow-hidden rounded-2xl border border-[#2a241b] bg-[#14120e] p-6 sm:p-8 shadow-xl transition-all hover:border-marigold/50"
               >
                 <h3 className="display text-2xl sm:text-3xl font-extrabold text-[#f9daac]">{st.name}</h3>
-                <p className="mt-4 text-sm sm:text-base leading-relaxed text-cream/85">{st.description}</p>
+                <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#f5f0e8]">{st.description}</p>
               </li>
             ))}
           </ul>
