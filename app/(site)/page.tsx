@@ -129,21 +129,13 @@ export default async function Home() {
           </div>
 
           {/* Bottom: Yellow Spotlight Banner */}
-          <div className="mt-10 sm:mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#f2b631] p-7 text-[#11132a] shadow-2xl sm:p-10 md:flex-row md:items-center md:px-12">
-            <div>
-              <p className="font-serif italic text-xs sm:text-sm font-medium text-[#11132a]/85">
-                Your spotlight moment starts here
-              </p>
-              <h3 className="mt-1.5 max-w-2xl text-2xl sm:text-3xl font-black tracking-tight leading-tight text-[#11132a]">
-                Dance like the movies. Learn from someone who&apos;s been in them.
-              </h3>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#11132a] px-7 py-3.5 text-sm sm:text-base font-extrabold text-white shadow-lg transition-transform hover:scale-105"
-            >
-              Book your first class →
-            </Link>
+          <div className="mt-10 sm:mt-12 rounded-3xl bg-[#f2b631] p-7 text-center text-[#11132a] shadow-2xl sm:p-10 md:px-12">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight text-[#11132a]">
+              Your spotlight moment starts here
+            </h3>
+            <p className="mt-2.5 text-base sm:text-lg md:text-xl font-bold text-[#11132a]/90">
+              Authentic Bollywood. Professional Experience. Your moment to Dazzle!
+            </p>
           </div>
         </div>
       </section>
