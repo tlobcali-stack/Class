@@ -57,7 +57,7 @@ export default async function Home() {
           {/* Top 2-Column Split: Heading + Arched Photo (Left Corner) & Bio/Stats (Right) */}
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
             {/* Left: Meet your dance guru / Ms. Toolieka + Arched Performance Photo Frame + 13+ Badge */}
-            <div className="w-full max-w-[440px]">
+            <div className="mx-auto w-full max-w-[440px]">
               <div className="mb-4 sm:mb-5">
                 <p className="font-serif italic text-lg sm:text-xl text-[#f2b631]">Meet your dance guru</p>
                 <h2 className="mt-1 text-[clamp(2.4rem,4.5vw,3.6rem)] font-black tracking-tight text-white leading-[0.95]">
