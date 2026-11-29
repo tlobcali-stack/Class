@@ -1,8 +1,60 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { AUDIENCES, DAY_NAMES, classesFor } from "@/lib/classes";
 import { loadSchedule } from "@/lib/schedule-source";
 import { loadSettings } from "@/lib/settings-source";
+
+const classSections = [
+  {
+    id: "kids",
+    title: "KIDS",
+    image: "/images/kids-gold-stage.jpg",
+    alt: "Young dancers in gold, orange and blue costumes on stage",
+    groups: [
+      {
+        times: ["TUE - 5:30 PM - 6:30 PM", "THU - 5:30 PM - 6:30 PM"],
+        location: "11435 Reed Hartman Hwy, Cincinnati, OH 45241",
+      },
+      {
+        times: ["SAT - 11:00 AM - 12:00 PM", "SUN - 11:00 AM - 12:00 PM"],
+        location: "7379 Squire Ct, West Chester, OH 45069",
+      },
+    ],
+  },
+  {
+    id: "teens",
+    title: "TEEN",
+    image: "/images/team-white-jackets.jpg",
+    alt: "Teen performance team in white jackets",
+    groups: [
+      {
+        times: ["TUE - 6:30 PM - 7:30 PM", "THU - 6:30 PM - 7:30 PM"],
+        location: "11435 Reed Hartman Hwy, Cincinnati, OH 45241",
+      },
+      {
+        times: ["SAT - 12:00 PM - 1:00 PM", "SUN - 12:00 PM - 1:00 PM"],
+        location: "7379 Squire Ct, West Chester, OH 45069",
+      },
+    ],
+  },
+  {
+    id: "adults",
+    title: "ADULTS",
+    image: "/images/magenta-saree-team.jpg",
+    alt: "Adult dancers in magenta sarees",
+    groups: [
+      {
+        times: ["TUE - 7:30 PM - 8:30 PM", "THU - 7:30 PM - 8:30 PM"],
+        location: "11435 Reed Hartman Hwy, Cincinnati, OH 45241",
+      },
+      {
+        times: ["SAT - 1:00 PM - 2:00 PM", "SUN - 1:00 PM - 2:00 PM"],
+        location: "7379 Squire Ct, West Chester, OH 45069",
+      },
+    ],
+  },
+] as const;
 
 const danceStyles = [
   {
@@ -92,8 +144,63 @@ export default async function Classes() {
         </div>
       </section>
 
-      {audiences.map((a, i) => (
-        <section key={a.id} id={a.id} data-surface={i % 2 === 0 ? "warm" : "cream"} className="scroll-mt-20">
+      {/* ══ KIDS, TEEN, ADULTS SCHEDULE SECTIONS ══ */}
+      {classSections.map((sec, idx) => (
+        <section
+          key={sec.id}
+          id={sec.id}
+          data-surface={idx % 2 === 0 ? "cream" : "warm"}
+          className="scroll-mt-20 border-t border-white/10"
+        >
+          <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 md:py-16">
+            <div className="grid overflow-hidden rounded-2xl border border-[#2a241b] bg-white text-[#14120e] shadow-2xl md:grid-cols-2">
+              <div className="relative min-h-[280px] md:min-h-[420px]">
+                <Image
+                  src={sec.image}
+                  alt={sec.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 768px) 50vw, 95vw"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-7 sm:p-10 md:p-12">
+                <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#5c5346]">
+                  Weekly Classes
+                </p>
+                <h2 className="display mt-2 text-3xl sm:text-4xl font-black tracking-tight text-[#14120e]">
+                  {sec.title}
+                </h2>
+                <div className="mt-6 space-y-6">
+                  {sec.groups.map((grp) => (
+                    <div key={grp.location} className="space-y-1.5 border-l-4 border-marigold pl-4">
+                      {grp.times.map((t) => (
+                        <p key={t} className="text-sm sm:text-base font-extrabold tracking-wide text-[#14120e]">
+                          {t}
+                        </p>
+                      ))}
+                      <p className="pt-1 text-sm font-medium text-[#4a4236]">
+                        <span className="font-bold text-[#14120e]">Location - </span>
+                        {grp.location}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-8">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center rounded-full bg-marigold px-7 py-3 text-xs sm:text-sm font-black uppercase tracking-[0.14em] text-[#14120e] shadow-md transition hover:brightness-95"
+                  >
+                    REGISTER NOW
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      {audiences.filter((a) => a.id === "team").map((a) => (
+        <section key={a.id} id={a.id} data-surface="warm" className="scroll-mt-20">
           <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 md:py-20">
             <h2 className="display text-[clamp(1.8rem,4vw,3rem)]">{a.label}</h2>
             <p className="mt-2 max-w-xl text-plum/80">{a.blurb}</p>
