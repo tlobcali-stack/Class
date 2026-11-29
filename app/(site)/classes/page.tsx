@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AUDIENCES, DAYS, DAY_NAMES, classesFor, classesOn } from "@/lib/classes";
+import { AUDIENCES, DAY_NAMES, classesFor } from "@/lib/classes";
 import { loadSchedule } from "@/lib/schedule-source";
 import { loadSettings } from "@/lib/settings-source";
 
@@ -110,27 +110,6 @@ export default async function Classes() {
           </div>
         </section>
       ))}
-
-      <section data-surface="plum">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 md:py-24">
-          <h2 className="display text-[clamp(1.8rem,4vw,3rem)]">The week at a glance</h2>
-          <div className="mt-10 grid gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
-            {DAYS.filter((d) => classesOn(d, entries).length > 0).map((d) => (
-              <div key={d}>
-                <h3 className="kicker border-b border-cream/25 pb-2">{DAY_NAMES[d]}</h3>
-                <ul className="mt-3 space-y-3">
-                  {classesOn(d, entries).map((c) => (
-                    <li key={c.name}>
-                      <span className="font-extrabold">{c.name}</span>
-                      <span className="block text-sm text-cream/70">{c.level} · {c.time}{c.clock ? ` · ${c.clock}` : ""}{c.location ? ` · ${c.location}` : ""}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section data-surface="sun">
         <div className="mx-auto max-w-[1280px] px-5 py-16 text-center sm:px-8 md:py-24">
