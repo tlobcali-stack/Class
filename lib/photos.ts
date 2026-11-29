@@ -65,10 +65,22 @@ const shown = (ph: Photo) => childrenPhotosCleared || !ph.showsChildren;
 /** The home hero and the site's link-preview image. */
 export const heroPhoto: Photo = photos.natarajaStage;
 
+const newOnStagePhotos: readonly Photo[] = [
+  p("on-stage/silver-kicks.jpg", 576, 1024, "Four dancers in silver sequined outfits striking high-kick poses in front of wooden doors"),
+  p("on-stage/black-team-trophy.jpg", 1024, 768, "Toolieka and her performance team in black outfits with a trophy"),
+  p("on-stage/studio-circle.jpg", 1024, 768, "Students in traditional costumes standing in a circle with Toolieka in the studio"),
+  p("on-stage/silver-team-four.jpg", 576, 1024, "Toolieka with four young dancers in silver sequined costumes"),
+  p("on-stage/silver-doors.jpg", 576, 1024, "Four dancers in silver sequined outfits posing in front of wooden doors"),
+  ...["gallery-17.jpg", "gallery-42.jpg", "gallery-56.jpg", "gallery-19.jpg", "extra-white-jackets-stairs.jpg"]
+    .map((file) => tlobLibrary.find((l) => l.file === file))
+    .filter((l): l is LibraryPhoto => Boolean(l))
+    .map(fromLibrary),
+];
+
 /** The home page's "On stage" strip. The trophy line goes with the trophy photo. */
 export const onStage: { photos: readonly Photo[]; heading: string; line: string } = childrenPhotosCleared
   ? {
-      photos: [photos.orangeStage, photos.trophies2024, photos.whiteJackets, photos.magentaSarees],
+      photos: [...newOnStagePhotos, photos.orangeStage, photos.trophies2024, photos.whiteJackets, photos.magentaSarees],
       heading: "Costumes, lights, and trophy days.",
       line: "Competition season — students bringing home trophies.",
     }
@@ -78,22 +90,27 @@ export const onStage: { photos: readonly Photo[]; heading: string; line: string 
       line: "Performance teams on stage and in costume.",
     };
 
-const soloGalleryFiles = new Set([
+const excludedGalleryFiles = new Set([
   "extra-nataraja-stage.jpg",
   "extra-nataraja-stage-enhanced.jpg",
   "extra-solo-stage.jpg",
   "extra-portrait-lehenga-wide.jpg",
   "extra-portrait-lehenga.jpg",
   "extra-toolieka-white.jpg",
+  // Near-duplicates of new On Stage uploads
+  "gallery-34.jpg",
+  "gallery-5.jpg",
 ]);
 
-/** The gallery order: stage and costume first, trophies after (solo portraits excluded). */
+const onStageSrcs = new Set(onStage.photos.map((ph) => ph.src));
+
+/** The gallery order: stage and costume first, trophies after (deduplicated against On Stage and solo portraits). */
 export const gallery: readonly Photo[] = [
   photos.goldStage, photos.ganesha, photos.stageLights, photos.magentaSarees, photos.orangeStage, photos.whiteJackets,
   photos.backstage, photos.stagePose, photos.outdoor, photos.trophies2024, photos.trophiesGroup, photos.trophiesHallway,
   photos.boys, photos.saree,
-  ...tlobLibrary.filter((l) => !l.section && !soloGalleryFiles.has(l.file)).map(fromLibrary),
-].filter(shown);
+  ...tlobLibrary.filter((l) => !l.section && !excludedGalleryFiles.has(l.file)).map(fromLibrary),
+].filter((ph) => shown(ph) && !onStageSrcs.has(ph.src));
 
 /** The gallery page's other sections, each in library order. */
 export const librarySection = (section: NonNullable<LibraryPhoto["section"]>): Photo[] =>
