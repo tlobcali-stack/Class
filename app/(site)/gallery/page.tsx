@@ -3,7 +3,6 @@ import MediaGrid from "@/components/MediaGrid";
 import MediaFrame from "@/components/MediaFrame";
 import { loadSection, type SiteMedia } from "@/lib/media-source";
 import { loadSettings } from "@/lib/settings-source";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -24,18 +23,14 @@ export default async function Gallery() {
   const stageText = s.childrenPhotosCleared
     ? { heading: "Costumes, lights, and trophy days.", line: "Competition season — students bringing home trophies." }
     : { heading: "Costumes, lights, and stage days.", line: "Performance teams on stage and in costume." };
-  const videos = main.filter((m) => m.kind !== "image").length;
   return (
     <section data-surface="cream">
-      <div className="mx-auto max-w-[1280px] px-5 pb-20 pt-14 sm:px-8 md:pb-28 md:pt-20">
-        <p className="kicker rise">Gallery</p>
-        <h1 className="display rise rise-2 mt-3 max-w-3xl text-[clamp(2.4rem,6.5vw,5rem)]">On stage and in class.</h1>
-        <p className="rise rise-3 mt-6 max-w-xl text-lg leading-relaxed">
-          {main.length - videos} photos{videos ? ` and ${videos} video${videos === 1 ? "" : "s"}` : ""} from classes, shows and competitions, then film and TV stills, recognition, and images from the earlier website. More on Instagram at{" "}
-          <a href={site.instagram[0].url} target="_blank" rel="noopener noreferrer" className="font-extrabold text-magenta underline underline-offset-4">
-            {site.instagram[0].handle}
-          </a>
-          .
+      <div className="mx-auto max-w-[1280px] px-5 pb-16 pt-8 sm:px-8 md:pb-24 md:pt-10">
+        <h1 className="display rise text-[clamp(2.2rem,4.5vw,3.4rem)] font-black tracking-tight text-marigold">
+          Gallery
+        </h1>
+        <p className="rise rise-2 mt-2 text-lg sm:text-xl font-semibold text-plum/85">
+          This is how beautiful we look together.
         </p>
 
         {/* ══ ON STAGE HIGHLIGHTS ══ */}
