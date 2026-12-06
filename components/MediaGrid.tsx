@@ -20,13 +20,13 @@ export default function MediaGrid({ items, framed = true, contain = false }: { i
           className={`${COL[m.colSpan] ?? COL[1]} ${ROW[m.rowSpan] ?? ROW[1]} relative overflow-hidden rounded-2xl ${framed ? "border-2 border-plum" : ""} ${contain ? "bg-white" : ""}`}
         >
           {contain && m.kind === "image" ? (
-            <LightboxTrigger src={m.url} alt={m.alt}>
+            <LightboxTrigger src={m.src} alt={m.alt}>
               <div className="h-full w-full p-4 [&_img]:!object-contain">
                 <MediaFrame m={m} sizes="(min-width: 768px) 25vw, 50vw" />
               </div>
             </LightboxTrigger>
           ) : m.kind === "image" ? (
-            <LightboxTrigger src={m.url} alt={m.alt}>
+            <LightboxTrigger src={m.src} alt={m.alt}>
               <MediaFrame m={m} sizes={m.colSpan >= 2 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} />
             </LightboxTrigger>
           ) : (

@@ -51,7 +51,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         Skip to content
       </a>
       <AnnouncementBar a={fromContentSathi ?? adminAnnouncement(settings.announcement)} />
-      <Nav showJournal={showJournal} />
+      <Nav />
       <main id="main">{children}</main>
       <Footer showJournal={showJournal} settings={settings} />
     </SiteSettingsProvider>

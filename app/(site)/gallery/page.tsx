@@ -24,8 +24,8 @@ export default async function Gallery() {
     ? { heading: "Costumes, lights, and trophy days.", line: "Competition season — students bringing home trophies." }
     : { heading: "Costumes, lights, and stage days.", line: "Performance teams on stage and in costume." };
   const allLightboxImages = [
-    ...onStage.filter((m) => m.kind === "image").map((m) => ({ src: m.url, alt: m.alt })),
-    ...main.filter((m) => m.kind === "image").map((m) => ({ src: m.url, alt: m.alt })),
+    ...onStage.filter((m) => m.kind === "image").map((m) => ({ src: m.src, alt: m.alt })),
+    ...main.filter((m) => m.kind === "image").map((m) => ({ src: m.src, alt: m.alt })),
     ...onScreenPhotos.map((ph) => ({ src: ph.src, alt: ph.alt })),
   ];
   return (
@@ -52,7 +52,7 @@ export default async function Gallery() {
                     className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-marigold/60 bg-[#07070a] shadow-xl transition-all hover:scale-[1.02] hover:border-marigold"
                   >
                     {m.kind === "image" ? (
-                      <LightboxTrigger src={m.url} alt={m.alt}>
+                      <LightboxTrigger src={m.src} alt={m.alt}>
                         <MediaFrame m={m} sizes="(min-width: 768px) 25vw, 46vw" />
                       </LightboxTrigger>
                     ) : (
