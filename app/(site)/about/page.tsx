@@ -55,7 +55,7 @@ const careerTimeline = [
 
 export const metadata: Metadata = {
   title: "About Toolieka",
-  description: "Toolieka Prakash Nikam is a Bollywood film-industry performer and a UNESCO / CID Paris certified dance educator, teaching across the USA.",
+  description: "Ms. Toolieka is a Bollywood film-industry performer and a UNESCO / CID Paris certified dance educator, teaching across the USA.",
   alternates: { canonical: "/about" },
 };
 
@@ -67,7 +67,7 @@ export default async function About() {
         <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-14 sm:px-8 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <p className="kicker rise">About</p>
-            <h1 className="display rise rise-2 mt-3 text-[clamp(2.4rem,6.5vw,5rem)]">Toolieka Prakash Nikam.</h1>
+            <h1 className="display rise rise-2 mt-3 text-[clamp(2.4rem,6.5vw,5rem)]">Ms. Toolieka.</h1>
             <p className="rise rise-3 mt-6 text-xl leading-relaxed">{bio.lead}</p>
             <div className="rise rise-3 mt-6 space-y-5 text-lg leading-relaxed">
               {bio.body.map((para) => <p key={para}>{para}</p>)}
@@ -78,7 +78,7 @@ export default async function About() {
             <div className="relative aspect-square w-full overflow-hidden rounded-[1.75rem] border-4 border-plum shadow-2xl">
               <Image
                 src="/images/about-portrait.jpg"
-                alt="Toolieka Prakash Nikam"
+                alt="Ms. Toolieka"
                 fill
                 priority
                 className="object-cover"
