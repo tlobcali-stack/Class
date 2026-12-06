@@ -16,6 +16,7 @@ export default function HeroVideo({
   className = "",
 }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [videoSrc, setVideoSrc] = useState<string | null>(src);
@@ -73,8 +74,32 @@ export default function HeroVideo({
           playsInline
           loop={isLooping}
           preload="auto"
+          onPlay={() => {
+            const a = audioRef.current;
+            const v = videoRef.current;
+            if (a && v && !v.muted) {
+              a.volume = v.volume;
+              a.play().catch(() => {});
+            }
+          }}
+          onPause={() => {
+            audioRef.current?.pause();
+          }}
+          onVolumeChange={() => {
+            const a = audioRef.current;
+            const v = videoRef.current;
+            if (!a || !v) return;
+            a.muted = v.muted;
+            a.volume = v.volume;
+            if (!v.muted && !v.paused) {
+              a.play().catch(() => {});
+            } else if (v.muted) {
+              a.pause();
+            }
+          }}
           className="h-full w-full object-cover"
         />
+        <audio ref={audioRef} src="/audio/hero-theme.wav" loop preload="auto" />
       </div>
 
       {/* Hidden file selector for changing video */}
