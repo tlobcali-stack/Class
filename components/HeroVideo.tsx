@@ -75,29 +75,6 @@ export default function HeroVideo({
           preload="auto"
           className="h-full w-full object-cover"
         />
-
-        {/* Video active controls bar (top overlay) */}
-        <div className="absolute right-3 top-3 z-20 flex gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              if (videoRef.current) {
-                videoRef.current.loop = !isLooping;
-                setIsLooping(!isLooping);
-              }
-            }}
-            className="rounded-full border border-white/20 bg-black/75 px-3 py-1 text-xs font-bold text-[#f5f0e8] backdrop-blur-md hover:bg-black"
-          >
-            {isLooping ? "Loop: On" : "Loop: Off"}
-          </button>
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="rounded-full border border-marigold/40 bg-black/75 px-3 py-1 text-xs font-bold text-marigold backdrop-blur-md hover:bg-black"
-          >
-            Change MP4
-          </button>
-        </div>
       </div>
 
       {/* Hidden file selector for changing video */}
